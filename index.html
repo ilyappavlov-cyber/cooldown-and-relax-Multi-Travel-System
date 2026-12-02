@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~cooldown&relax~ | Ad minima usque cogitatum — Modular Travel System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --accent: #10b981;
+      --accent-dark: #065f46;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+    }
+    body {
+      background-color: #090b0e;
+      color: #f3f4f6;
+    }
+    .accent-text { color: var(--accent); }
+    .accent-bg { background-color: var(--accent); }
+    .accent-border { border-color: var(--accent); }
+    .accent-soft-bg { background-color: var(--accent-soft); }
+    .glass-card {
+      background: rgba(18, 22, 29, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .blueprint-grid {
+      background-size: 24px 24px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Top Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-card border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex flex-col">
+        <span class="font-mono text-lg sm:text-xl font-bold tracking-tight text-white">~cooldown&amp;relax~</span>
+        <span class="font-serif text-[10px] tracking-[0.22em] uppercase accent-text">Ad minima usque cogitatum</span>
+      </a>
+      <nav class="hidden md:flex items-center space-x-8 text-sm text-gray-300">
+        <a href="#system" class="hover:text-white transition">System Architecture</a>
+        <a href="#blueprint" class="hover:text-white transition">3-Plane Blueprint</a>
+        <a href="#ecosystem" class="hover:text-white transition">Modular Kit</a>
+        <a href="#preorder" class="hover:text-white transition">Pre-Order</a>
+      </nav>
+      <a href="#preorder" class="accent-bg text-gray-950 font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg hover:opacity-90 transition">
+        Reserve Early Bird
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full glass-card text-xs font-mono uppercase tracking-wider accent-text">
+            <span class="w-2 h-2 rounded-full accent-bg animate-pulse"></span>
+            <span>Kickstarter Pre-Launch • Limited First Batch</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+            One Modular System for <span class="accent-text">Around-the-World</span> Travel.
+          </h1>
+          <p class="font-serif italic text-lg text-gray-300 border-l-2 accent-border pl-4">
+            “Ad minima usque cogitatum” — Thought out down to the smallest detail.
+          </p>
+          <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+            Seamless transformation from an <strong class="text-white">IATA Carry-On (38L)</strong> to a <strong class="text-white">55L Expedition Pack</strong>. Powered by a 3D-printed auxetic honeycomb spine, accordion expansion gussets, integrated neck pillow, and a load-bearing tactical vest with zero traditional shoulder straps.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#preorder" class="accent-bg text-gray-950 font-bold px-6 py-3.5 rounded-xl text-sm sm:text-base hover:opacity-90 transition shadow-lg">
+              Pre-Order Now — Save up to 35%
+            </a>
+            <a href="#blueprint" class="glass-card text-white font-medium px-6 py-3.5 rounded-xl text-sm sm:text-base hover:bg-white/10 transition">
+              View Technical Blueprint
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 font-mono">
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-white">38L ↔ 55L</div>
+              <div class="text-xs text-gray-400">3-Axis Expansion</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-white">180°</div>
+              <div class="text-xs text-gray-400">Side Clamshell</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-white">TPU 95A</div>
+              <div class="text-xs text-gray-400">Auxetic Spine</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual & Interactive Color Preview -->
+        <div class="lg:col-span-6">
+          <div class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-gray-900 border border-white/10 flex items-center justify-center">
+              <!-- Replace src with your generated image path e.g. images/hero-lineup.png -->
+              <img id="hero-img" src="images/hero-lineup.png" alt="~cooldown&relax~ 3-Color Backpack Lineup"
+                   onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='flex';"
+                   class="w-full h-full object-cover" />
+              <div id="hero-fallback" style="display:none;" class="flex-col items-center justify-center text-center p-6 blueprint-grid w-full h-full">
+                <span class="font-mono text-xs uppercase tracking-widest accent-text mb-2">Studio Render Placeholder</span>
+                <p class="text-sm text-gray-300 max-w-sm">Place your generated 3-color lineup image at <code class="text-white bg-black/50 px-1.5 py-0.5 rounded">images/hero-lineup.png</code> in your GitHub repository.</p>
+              </div>
+              <div class="absolute bottom-3 left-3 bg-black/75 backdrop-blur px-3 py-1 rounded-md text-xs font-mono text-white border border-white/10">
+                Active Palette: <span id="active-color-label" class="accent-text font-semibold">Optic White / Forest Green</span>
+              </div>
+            </div>
+
+            <!-- Colorway Switcher Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="text-xs font-mono uppercase text-gray-400">Select Colorway:</span>
+              <div class="flex items-center space-x-3">
+                <button onclick="setTheme('green')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg glass-card hover:border-emerald-400 transition text-xs font-medium">
+                  <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-emerald-700 to-white border border-white/40"></span>
+                  <span>White / Green</span>
+                </button>
+                <button onclick="setTheme('purple')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg glass-card hover:border-purple-400 transition text-xs font-medium">
+                  <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-purple-700 to-white border border-white/40"></span>
+                  <span>White / Violet</span>
+                </button>
+                <button onclick="setTheme('orange')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg glass-card hover:border-orange-400 transition text-xs font-medium">
+                  <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-orange-500 to-neutral-900 border border-white/40"></span>
+                  <span>Orange / Black</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Engineering Highlights -->
+  <section id="system" class="py-16 border-t border-white/10 bg-[#0c0f14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest accent-text">Engineering Breakdown</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Built Like Precision Gear, Not Luggage</h2>
+        <p class="text-gray-400 mt-3">Every component solves a specific friction point of long-term air, rail, and overland travel.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-lg accent-soft-bg flex items-center justify-center accent-text font-mono font-bold">01</div>
+          <h3 class="text-lg font-semibold text-white">3D Auxetic Honeycomb Spine</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Printed in flexible TPU 95A with graded hexagonal cells (28mm center for airflow, 16mm perimeter for rigidity). Expands simultaneously in height and width while keeping your back cool.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-lg accent-soft-bg flex items-center justify-center accent-text font-mono font-bold">02</div>
+          <h3 class="text-lg font-semibold text-white">Origami Accordion Gussets</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Twin equal-depth clamshell halves open 180° to the left via a single YKK® AquaGuard® #10 lockable zipper. Stitched accordion pleats expand depth from 21 cm to 30 cm.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-lg accent-soft-bg flex items-center justify-center accent-text font-mono font-bold">03</div>
+          <h3 class="text-lg font-semibold text-white">Strapless Vest Docking</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Zero dangling backpack straps. Four wide 38mm webbing anchors with flat metal quick-release buckles lock directly onto the load-bearing vest with 3D ventilated back cushions.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-lg accent-soft-bg flex items-center justify-center accent-text font-mono font-bold">04</div>
+          <h3 class="text-lg font-semibold text-white">3-Snap Inflatable Collar</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Color-matched anatomical U-shaped neck pillow attached to the top yoke via 3 heavy-duty metal snaps. Inflates in 3 breaths for flights and overnight trains.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Plane Technical Blueprint Section -->
+  <section id="blueprint" class="py-20 border-t border-white/10 blueprint-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest accent-text">Orthographic CAD Specification</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">3-Plane Dimensional Blueprint</h2>
+          <p class="text-gray-400 mt-2 max-w-2xl">Compare exact external dimensions across Height (Y), Width (X), and Depth (Z) between IATA Carry-On mode and Full Expedition mode.</p>
+        </div>
+        <!-- Interactive Mode Toggle -->
+        <div class="inline-flex rounded-xl glass-card p-1 font-mono text-xs">
+          <button id="btn-mode-compressed" onclick="setDimMode('compressed')" class="px-4 py-2 rounded-lg accent-bg text-gray-950 font-bold transition">
+            Carry-On (38L)
+          </button>
+          <button id="btn-mode-expanded" onclick="setDimMode('expanded')" class="px-4 py-2 rounded-lg text-gray-300 hover:text-white transition">
+            Expedition (55L)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Generated Blueprint Image + Interactive SVG Vector Diagram -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-4 sm:p-6 space-y-6">
+          <div class="rounded-xl overflow-hidden border border-white/10 bg-[#0b1320]">
+            <img src="images/blueprint-dimensions.png" alt="3-Plane Orthographic Blueprint"
+                 onerror="this.style.display='none';"
+                 class="w-full h-auto object-cover" />
+            <!-- Built-in Vector 3-Plane Orthographic Diagram (Always visible for crisp technical clarity) -->
+            <div class="p-4 sm:p-6 bg-[#0a111e] border-t border-white/10">
+              <div class="flex items-center justify-between text-xs font-mono text-cyan-400 mb-3">
+                <span>DWG NO: CDR-BP-2026-REV2</span>
+                <span id="svg-mode-tag">MODE: IATA CARRY-ON (38L)</span>
+              </div>
+              <svg viewBox="0 0 760 300" class="w-full h-auto font-mono text-[11px]">
+                <!-- Grid lines -->
+                <defs>
+                  <pattern id="cadGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="760" height="300" fill="url(#cadGrid)" rx="8"/>
+
+                <!-- PLANE 1: BACK VIEW (X-Y Plane: Width x Height) -->
+                <g transform="translate(40, 35)">
+                  <text x="70" y="-12" fill="#94a3b8" text-anchor="middle" font-size="10">BACK VIEW (X-Y PLANE)</text>
+                  <!-- Main Body -->
+                  <rect id="svg-back-body" x="15" y="15" width="110" height="175" rx="14" fill="rgba(16,185,129,0.08)" stroke="#38bdf8" stroke-width="2"/>
+                  <!-- Honeycomb Panel -->
+                  <rect id="svg-honeycomb" x="30" y="45" width="80" height="125" rx="8" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 2"/>
+                  <!-- 3 Snaps & Pillow -->
+                  <path d="M 35 15 Q 70 38 105 15" fill="none" stroke="#f8fafc" stroke-width="1.5"/>
+                  <circle cx="55" cy="22" r="2.5" fill="#38bdf8"/>
+                  <circle cx="70" cy="24" r="2.5" fill="#38bdf8"/>
+                  <circle cx="85" cy="22" r="2.5" fill="#38bdf8"/>
+                  <!-- 4 Buckle Straps -->
+                  <rect x="35" y="15" width="12" height="45" fill="rgba(248,250,252,0.2)" stroke="#f8fafc" stroke-width="1"/>
+                  <rect x="93" y="15" width="12" height="45" fill="rgba(248,250,252,0.2)" stroke="#f8fafc" stroke-width="1"/>
+                  <rect x="5" y="155" width="18" height="12" fill="rgba(248,250,252,0.2)" stroke="#f8fafc" stroke-width="1"/>
+                  <rect x="117" y="155" width="18" height="12" fill="rgba(248,250,252,0.2)" stroke="#f8fafc" stroke-width="1"/>
+                  <!-- Height Dimension Arrow (Y) -->
+                  <line x1="145" y1="15" x2="145" y2="190" stroke="#facc15" stroke-width="1.2"/>
+                  <text id="svg-dim-h" x="152" y="105" fill="#facc15" font-weight="bold">H: 540 mm</text>
+                  <!-- Width Dimension Arrow (X) -->
+                  <line x1="15" y1="210" x2="125" y2="210" stroke="#facc15" stroke-width="1.2"/>
+                  <text id="svg-dim-w" x="70" y="226" fill="#facc15" text-anchor="middle" font-weight="bold">W: 340 mm</text>
+                </g>
+
+                <!-- PLANE 2: SIDE VIEW (Z-Y Plane: Depth x Height) -->
+                <g transform="translate(310, 35)">
+                  <text x="55" y="-12" fill="#94a3b8" text-anchor="middle" font-size="10">SIDE VIEW (Z-Y PLANE)</text>
+                  <!-- Left Half & Right Half with Center 180 Zipper -->
+                  <rect id="svg-side-body" x="20" y="15" width="68" height="175" rx="10" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="2"/>
+                  <!-- Central 180 Zipper Line -->
+                  <line id="svg-side-zip" x1="54" y1="15" x2="54" y2="190" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 3"/>
+                  <!-- Accordion Pleats -->
+                  <line x1="36" y1="20" x2="36" y2="185" stroke="#10b981" stroke-width="1"/>
+                  <line x1="72" y1="20" x2="72" y2="185" stroke="#10b981" stroke-width="1"/>
+                  <text x="54" y="245" fill="#f43f5e" text-anchor="middle" font-size="9">180° YKK #10 Lockable Zip</text>
+                  <!-- Depth Dimension Arrow (Z) -->
+                  <line x1="20" y1="210" x2="88" y2="210" stroke="#facc15" stroke-width="1.2"/>
+                  <text id="svg-dim-d" x="54" y="226" fill="#facc15" text-anchor="middle" font-weight="bold">D: 210 mm</text>
+                </g>
+
+                <!-- PLANE 3: TOP VIEW (X-Z Plane: Width x Depth) -->
+                <g transform="translate(520, 55)">
+                  <text x="90" y="-32" fill="#94a3b8" text-anchor="middle" font-size="10">TOP VIEW (X-Z PLANE)</text>
+                  <rect id="svg-top-body" x="25" y="15" width="130" height="75" rx="12" fill="rgba(16,185,129,0.08)" stroke="#38bdf8" stroke-width="2"/>
+                  <!-- Center Zip Line -->
+                  <line id="svg-top-zip" x1="25" y1="52" x2="155" y2="52" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 3"/>
+                  <!-- Dual Lock Rings -->
+                  <circle cx="86" cy="52" r="4" fill="none" stroke="#facc15" stroke-width="1.5"/>
+                  <circle cx="94" cy="52" r="4" fill="none" stroke="#facc15" stroke-width="1.5"/>
+                  <text x="90" y="112" fill="#94a3b8" text-anchor="middle" font-size="9">Dual Interlocking Puller Rings + TSA Padlock</text>
+                  <text id="svg-top-vol" x="90" y="138" fill="#10b981" text-anchor="middle" font-size="13" font-weight="bold">VOLUME: 38.5 LITERS</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dimensional Data Table -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <h3 class="text-lg font-bold text-white">3-Axis Transformation Metrics</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr class="border-b border-white/10 text-gray-400 font-mono text-xs">
+                    <th class="py-2">Axis / Plane</th>
+                    <th class="py-2">Carry-On (38L)</th>
+                    <th class="py-2 accent-text">Expedition (55L)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 font-mono text-xs sm:text-sm">
+                  <tr>
+                    <td class="py-3 text-gray-300">Height (Y-Axis)</td>
+                    <td class="py-3 text-white">54.0 cm (21.2")</td>
+                    <td class="py-3 accent-text font-semibold">64.0 cm (25.2")</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 text-gray-300">Width (X-Axis)</td>
+                    <td class="py-3 text-white">34.0 cm (13.4")</td>
+                    <td class="py-3 accent-text font-semibold">42.0 cm (16.5")</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 text-gray-300">Depth (Z-Axis)</td>
+                    <td class="py-3 text-white">21.0 cm (8.3")</td>
+                    <td class="py-3 accent-text font-semibold">30.0 cm (11.8")</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 text-gray-300">Each Clamshell Half</td>
+                    <td class="py-3 text-white">10.5 cm deep</td>
+                    <td class="py-3 accent-text font-semibold">15.0 cm deep</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 text-gray-300">Dry Weight</td>
+                    <td class="py-3 text-white">1.65 kg</td>
+                    <td class="py-3 text-white">1.65 kg</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <h4 class="text-sm font-mono uppercase tracking-wider accent-text">Materials &amp; Security Hardware</h4>
+            <ul class="space-y-2 text-sm text-gray-300">
+              <li>• <strong class="text-white">Shell:</strong> Cordura® 500D / X-Pac® VX21 waterproof laminate</li>
+              <li>• <strong class="text-white">Accordion Gussets:</strong> Nylon 420D Ripstop (PU 1500mm)</li>
+              <li>• <strong class="text-white">Main Zipper:</strong> YKK® AquaGuard® #10 with dual lock rings + included TSA combination padlock</li>
+              <li>• <strong class="text-white">Docking Hardware:</strong> 4× 38mm Heavy-Duty Webbing + Flat Metal Quick-Release Buckles</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modular Ecosystem Section -->
+  <section id="ecosystem" class="py-20 border-t border-white/10 bg-[#0c0f14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <div class="glass-card rounded-2xl p-4">
+            <div class="aspect-[16/10] rounded-xl overflow-hidden bg-gray-900 border border-white/10 flex items-center justify-center">
+              <img src="images/modular-kit.png" alt="Tactical Vest and Modular Vacuum Organizers"
+                   onerror="this.style.display='none'; document.getElementById('kit-fallback').style.display='flex';"
+                   class="w-full h-full object-cover" />
+              <div id="kit-fallback" style="display:none;" class="flex-col items-center justify-center text-center p-6 blueprint-grid w-full h-full">
+                <span class="font-mono text-xs uppercase tracking-widest accent-text mb-2">Ecosystem Flat-Lay Placeholder</span>
+                <p class="text-sm text-gray-300 max-w-sm">Place your generated modular ecosystem image at <code class="text-white bg-black/50 px-1.5 py-0.5 rounded">images/modular-kit.png</code> in your GitHub repository.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <span class="font-mono text-xs uppercase tracking-widest accent-text">Complete Travel Ecosystem</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Tactical Vest, Vacuum Cubes &amp; Custom Electronics</h2>
+          <p class="text-gray-400 leading-relaxed">
+            Every insert is engineered to fit the exact internal footprint of the two clamshell halves, finished in your chosen colorway under the unified <strong class="text-white">~cooldown&amp;relax~</strong> brand.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="glass-card p-4 rounded-xl">
+              <div class="font-semibold text-white mb-1">Load-Bearing Tactical Vest</div>
+              <p class="text-xs text-gray-400">4 zippered pockets, accordion short sleeves, 3M reflective piping, shoulder/side metal female buckles &amp; 3 ventilated back pads.</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl">
+              <div class="font-semibold text-white mb-1">Vacuum Compression Cubes</div>
+              <p class="text-xs text-gray-400">Dedicated cubes for outerwear and undergarments with airtight TPU liners, one-way valves &amp; USB-C Li-Ion mini vacuum pump.</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl">
+              <div class="font-semibold text-white mb-1">Grooming &amp; Burgundy First-Aid</div>
+              <p class="text-xs text-gray-400">Fold-out toiletry kit with wet-wipe dispenser, EVA case for full-body trimmer, slipper pouch &amp; burgundy red mini first-aid kit.</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl">
+              <div class="font-semibold text-white mb-1">Unified Travel Appliances</div>
+              <p class="text-xs text-gray-400">Color-matched 1.0L SUS 316 vacuum kettle thermos and 1.5L electric heated lunchbox designed for 110–240V global travel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Order Configurator & Lead Capture Form -->
+  <section id="preorder" class="py-20 border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest accent-text">Kickstarter Pre-Launch Reservation</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Configure Your ~cooldown&amp;relax~ Kit</h2>
+        <p class="text-gray-400 mt-3">Reserve your spot in the first production batch. No payment required today — lock in Early Bird pricing before our Kickstarter launch.</p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <form id="preorder-form" onsubmit="handlePreorder(event)" class="space-y-8">
+          
+          <!-- Step 1: Select Package -->
+          <div>
+            <label class="block font-mono text-xs uppercase tracking-wider text-gray-400 mb-3">1. Choose Your Edition</label>
+            <div class="grid md:grid-cols-3 gap-4">
+              <label class="cursor-pointer">
+                <input type="radio" name="package" value="Core Backpack (38-55L) — $189" data-price="189" class="peer sr-only" checked onchange="updateSummary()">
+                <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02] peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 transition h-full flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="font-bold text-white">Core Pack</span>
+                      <span class="font-mono text-xs px-2 py-0.5 rounded bg-white/10 text-gray-300">-30%</span>
+                    </div>
+                    <p class="text-xs text-gray-400">38–55L Transformer Backpack, 3D Honeycomb Spine, 3-Snap Neck Pillow &amp; TSA Padlock.</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10 flex items-baseline space-x-2">
+                    <span class="text-2xl font-bold text-white">$189</span>
+                    <span class="text-xs text-gray-500 line-through">$270</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="package" value="Nomad System (Backpack + Tactical Vest) — $269" data-price="269" class="peer sr-only" onchange="updateSummary()">
+                <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02] peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 transition h-full flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="font-bold text-white">Nomad Vest System</span>
+                      <span class="font-mono text-xs px-2 py-0.5 rounded accent-bg text-gray-950 font-bold">POPULAR</span>
+                    </div>
+                    <p class="text-xs text-gray-400">Core Backpack + Load-Bearing Tactical Vest with accordion sleeves &amp; ventilated back pads.</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10 flex items-baseline space-x-2">
+                    <span class="text-2xl font-bold text-white">$269</span>
+                    <span class="text-xs text-gray-500 line-through">$390</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="package" value="Full Ecosystem (All-In-One Kit) — $379" data-price="379" class="peer sr-only" onchange="updateSummary()">
+                <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02] peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 transition h-full flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="font-bold text-white">Full Ecosystem</span>
+                      <span class="font-mono text-xs px-2 py-0.5 rounded bg-white/10 text-gray-300">-35%</span>
+                    </div>
+                    <p class="text-xs text-gray-400">Backpack + Vest + Vacuum Cubes, USB-C Pump, Toiletry &amp; First-Aid Kits, Trimmer, 1L Kettle &amp; 1.5L Lunchbox.</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10 flex items-baseline space-x-2">
+                    <span class="text-2xl font-bold text-white">$379</span>
+                    <span class="text-xs text-gray-500 line-through">$580</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Select Colorway & Vest Size -->
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-gray-400 mb-3">2. Colorway</label>
+              <select id="select-color" onchange="setTheme(this.value)" class="w-full bg-[#12161f] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                <option value="green">Optic White / Forest Green</option>
+                <option value="purple">Optic White / Deep Violet</option>
+                <option value="orange">Safety Orange / Jet Black</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-gray-400 mb-3">3. Vest Size (If applicable)</label>
+              <select id="select-size" class="w-full bg-[#12161f] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                <option value="M">Medium (M) — Chest 96–104 cm</option>
+                <option value="S">Small (S) — Chest 88–96 cm</option>
+                <option value="L">Large (L) — Chest 104–112 cm</option>
+                <option value="XL">Extra Large (XL) — Chest 112–122 cm</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 3: Contact Info -->
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-gray-400 mb-2">Your Name *</label>
+              <input type="text" id="input-name" required placeholder="Alex Mercer" class="w-full bg-[#12161f] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-gray-400 mb-2">Email Address *</label>
+              <input type="email" id="input-email" required placeholder="alex@example.com" class="w-full bg-[#12161f] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-gray-400 mb-2">Country / Region</label>
+              <input type="text" id="input-country" placeholder="USA / EU / Asia" class="w-full bg-[#12161f] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+
+          <!-- Submit Bar -->
+          <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-gray-400">
+              Selected: <span id="summary-text" class="text-white font-medium">Core Backpack (38-55L) — $189 • White / Green</span>
+            </div>
+            <button type="submit" class="w-full sm:w-auto accent-bg text-gray-950 font-bold px-8 py-4 rounded-xl text-sm sm:text-base hover:opacity-90 transition cursor-pointer">
+              Lock In Early Bird Reservation
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Message -->
+        <div id="preorder-success" style="display:none;" class="text-center py-8 space-y-4">
+          <div class="w-14 h-14 rounded-full accent-soft-bg accent-text flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+          <h3 class="text-2xl font-bold text-white">Reservation Confirmed!</h3>
+          <p id="success-details" class="text-gray-300 text-sm max-w-md mx-auto"></p>
+          <p class="text-xs text-gray-500 font-mono">We will notify you 48 hours before our Kickstarter campaign goes live so you can claim your Early Bird slot.</p>
+          <button onclick="resetForm()" class="mt-2 text-xs font-mono uppercase underline accent-text">Make Another Reservation</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-white/10 text-center text-gray-500 text-xs space-y-2">
+    <div class="font-mono text-base font-bold text-white">~cooldown&amp;relax~</div>
+    <div class="font-serif italic tracking-widest uppercase accent-text">Ad minima usque cogitatum</div>
+    <p class="pt-2">© 2026 ~cooldown&amp;relax~ Modular Travel Gear. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const themes = {
+      green: {
+        accent: '#10b981',
+        soft: 'rgba(16, 185, 129, 0.15)',
+        label: 'Optic White / Forest Green'
+      },
+      purple: {
+        accent: '#a855f7',
+        soft: 'rgba(168, 85, 247, 0.15)',
+        label: 'Optic White / Deep Violet'
+      },
+      orange: {
+        accent: '#f97316',
+        soft: 'rgba(249, 115, 22, 0.15)',
+        label: 'Safety Orange / Jet Black'
+      }
+    };
+
+    let currentColor = 'green';
+
+    function setTheme(colorKey) {
+      currentColor = colorKey;
+      const t = themes[colorKey];
+      document.documentElement.style.setProperty('--accent', t.accent);
+      document.documentElement.style.setProperty('--accent-soft', t.soft);
+      document.getElementById('active-color-label').textContent = t.label;
+      document.getElementById('select-color').value = colorKey;
+      updateSummary();
+    }
+
+    function setDimMode(mode) {
+      const btnComp = document.getElementById('btn-mode-compressed');
+      const btnExp = document.getElementById('btn-mode-expanded');
+      if (mode === 'compressed') {
+        btnComp.className = 'px-4 py-2 rounded-lg accent-bg text-gray-950 font-bold transition';
+        btnExp.className = 'px-4 py-2 rounded-lg text-gray-300 hover:text-white transition';
+        document.getElementById('svg-mode-tag').textContent = 'MODE: IATA CARRY-ON (38L)';
+        document.getElementById('svg-dim-h').textContent = 'H: 540 mm';
+        document.getElementById('svg-dim-w').textContent = 'W: 340 mm';
+        document.getElementById('svg-dim-d').textContent = 'D: 210 mm';
+        document.getElementById('svg-top-vol').textContent = 'VOLUME: 38.5 LITERS';
+        document.getElementById('svg-side-body').setAttribute('width', '68');
+      } else {
+        btnExp.className = 'px-4 py-2 rounded-lg accent-bg text-gray-950 font-bold transition';
+        btnComp.className = 'px-4 py-2 rounded-lg text-gray-300 hover:text-white transition';
+        document.getElementById('svg-mode-tag').textContent = 'MODE: EXPEDITION (55L)';
+        document.getElementById('svg-dim-h').textContent = 'H: 640 mm';
+        document.getElementById('svg-dim-w').textContent = 'W: 420 mm';
+        document.getElementById('svg-dim-d').textContent = 'D: 300 mm';
+        document.getElementById('svg-top-vol').textContent = 'VOLUME: 55.0 LITERS';
+        document.getElementById('svg-side-body').setAttribute('width', '92');
+      }
+    }
+
+    function updateSummary() {
+      const selectedPkg = document.querySelector('input[name="package"]:checked').value;
+      const colorLabel = themes[currentColor].label;
+      document.getElementById('summary-text').textContent = `${selectedPkg} • ${colorLabel}`;
+    }
+
+    function handlePreorder(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-name').value;
+      const email = document.getElementById('input-email').value;
+      const pkg = document.querySelector('input[name="package"]:checked').value;
+      const color = themes[currentColor].label;
+      const size = document.getElementById('select-size').value;
+
+      document.getElementById('preorder-form').style.display = 'none';
+      document.getElementById('preorder-success').style.display = 'block';
+      document.getElementById('success-details').innerHTML = 
+        `Thank you, <strong>${name}</strong>! Your Early Bird request for <strong>${pkg}</strong> (${color}, Vest Size: ${size}) has been logged for <strong>${email}</strong>.`;
+    }
+
+    function resetForm() {
+      document.getElementById('preorder-form').reset();
+      document.getElementById('preorder-success').style.display = 'none';
+      document.getElementById('preorder-form').style.display = 'block';
+      setTheme('green');
+    }
+  </script>
+</body>
+</html>
