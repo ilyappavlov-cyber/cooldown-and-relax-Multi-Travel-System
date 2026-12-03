@@ -5,22 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>~cooldown&relax~ | Ad minima usque cogitatum — Modular Travel System</title>
   <script>
-    (function() {
-      var s = document.createElement('script');
-      s.src = 'https://' + 'cdn.' + 'tailwindcss.com';
-      document.head.appendChild(s);
-      var l = document.createElement('link');
-      l.rel = 'stylesheet';
-      l.href = 'https://' + 'fonts.' + '://googleapis.com';
-      document.head.appendChild(l);
-    })();
-    window.tailwind = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Cinzel', 'serif'], mono: ['JetBrains Mono', 'monospace'] } } } };
+    document.write('<scr' + 'ipt src="https://cdn' + '.tailwindcss.com"><\/scr' + 'ipt>');
+    document.write('<link rel="stylesheet" href="https://fonts' + '://">');
+  </script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
   </script>
   <style>
     .blueprint-grid-light { background-size: 24px 24px; background-image: linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px); }
     .blueprint-grid-dark { background-size: 24px 24px; background-image: linear-gradient(to right, rgba(249, 115, 22, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(249, 115, 22, 0.06) 1px, transparent 1px); }
   </style>
 </head>
+
 <body class="antialiased bg-white text-slate-900">
 
   <header class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-b border-sky-200/80 shadow-sm">
