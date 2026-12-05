@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~cooldown&relax~ | Ad minima usque cogitatum — Modular Travel System</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sand: #F7EFE0;
+      --bg-card: rgba(255, 252, 245, 0.78);
+      --bg-alt: rgba(244, 232, 210, 0.76);
+      --text-espresso: #2A1E17;
+      --text-muted: #59473C;
+      --accent-amber: #E88D2A;
+      --accent-amber-hover: #D07718;
+      --accent-ochre: #F4B942;
+      --accent-slate: #4A5D6E;
+      --border-bronze: rgba(42, 30, 23, 0.18);
+      --shadow-warm: 0 12px 32px rgba(42, 30, 23, 0.12);
+      --crest-img: url('image_0fvmpf.png');
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-sand);
+      color: var(--text-espresso);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    #hex-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+    h1, h2, h3, .brand-font { font-family: 'Space Grotesk', sans-serif; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Полупрозрачность (матовое стекло) для всех карточек и разделов */
+    .card, .hero-visual, .transport-display, .gallery-box, .config-box, .metrics-table, .profile-sidebar, .profile-panel {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* Кнопки и шапка */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 24px; border-radius: 8px; font-weight: 600;
+      text-decoration: none; cursor: pointer; transition: all 0.2s ease; border: none; font-size: 14px;
+    }
+    .btn-primary { background: var(--accent-amber); color: #FFF; }
+    .btn-primary:hover { background: var(--accent-amber-hover); transform: translateY(-1px); }
+    .btn-outline { background: var(--bg-card); border: 1.5px solid var(--text-espresso); color: var(--text-espresso); }
+    .btn-outline:hover { background: var(--text-espresso); color: var(--bg-sand); }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(249, 242, 228, 0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-bronze); padding: 12px 0;
+    }
+    .nav-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo-box { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-espresso); }
+    .logo-crest-thumb {
+      width: 46px; height: 46px; border-radius: 10px; object-fit: cover;
+      border: 1.5px solid var(--text-espresso); box-shadow: 0 3px 10px rgba(42, 30, 23, 0.18);
+    }
+    .logo-hex {
+      width: 40px; height: 40px; background: var(--accent-amber);
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-switch {
+      display: flex; background: var(--bg-alt); border-radius: 6px; padding: 3px; border: 1px solid var(--border-bronze);
+    }
+    .lang-btn {
+      padding: 5px 10px; border: none; background: transparent; font-weight: 600;
+      cursor: pointer; border-radius: 4px; color: var(--text-muted); font-size: 13px;
+    }
+    .lang-btn.active { background: var(--text-espresso); color: var(--bg-sand); }
+
+    /* Вырезка гексагонов прямо из изображения логотипа */
+    .crest-hex-sm {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background-image: var(--crest-img);
+      background-size: 430% 430%;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      border: 1px solid rgba(42,30,23,0.3);
+    }
+    .crest-hex-lg {
+      width: 124px; height: 124px; flex-shrink: 0;
+      background-image: var(--crest-img);
+      background-size: 430% 430%;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      box-shadow: 0 8px 24px rgba(42, 30, 23, 0.25);
+    }
+    /* Hero */
+    .hero { padding: 68px 0 52px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .badge {
+      display: inline-block; background: var(--bg-alt); border: 1px solid var(--accent-ochre);
+      color: var(--text-espresso); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(32px, 4.5vw, 50px); line-height: 1.12; margin-bottom: 16px; }
+    .motto { font-style: italic; color: var(--accent-amber-hover); font-weight: 600; margin-bottom: 16px; font-size: 18px; }
+    .hero p { color: var(--text-muted); font-size: 17px; margin-bottom: 26px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-visual {
+      background: var(--bg-card); border: 2px solid var(--text-espresso); border-radius: 16px;
+      padding: 18px; box-shadow: var(--shadow-warm); text-align: center;
+    }
+    .hero-visual img { width: 100%; border-radius: 10px; display: block; margin-bottom: 10px; }
+
+    /* Секции */
+    section { padding: 64px 0; border-top: 1px solid var(--border-bronze); }
+    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 40px; }
+    .sec-head h2 { font-size: 32px; margin-bottom: 10px; }
+    .sec-head p { color: var(--text-muted); }
+
+    /* 9 видов транспорта */
+    .transport-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
+    .t-tab {
+      background: var(--bg-card); border: 1.5px solid var(--border-bronze);
+      padding: 8px 16px; border-radius: 30px; cursor: pointer; font-weight: 600;
+      color: var(--text-espresso); transition: all 0.2s; font-size: 13px;
+    }
+    .t-tab:hover { border-color: var(--accent-amber); }
+    .t-tab.active { background: var(--text-espresso); color: var(--accent-ochre); border-color: var(--text-espresso); }
+    .transport-display {
+      background: var(--bg-card); border: 2px solid var(--text-espresso); border-radius: 16px;
+      padding: 32px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center;
+      box-shadow: var(--shadow-warm);
+    }
+    .t-tag { color: var(--accent-amber-hover); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .transport-display h3 { font-size: 24px; margin: 6px 0 10px; }
+
+    /* Инженерия и Таблица */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-bronze); border-radius: 12px; padding: 22px; }
+    .card-num { color: var(--accent-amber); font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+    .mode-switch-bar { display: flex; justify-content: center; gap: 10px; margin: 32px 0 16px; }
+    .metrics-table {
+      width: 100%; border-collapse: collapse; background: var(--bg-card);
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border-bronze);
+    }
+    .metrics-table th, .metrics-table td { padding: 13px 18px; text-align: left; border-bottom: 1px solid var(--border-bronze); }
+    .metrics-table th { background: var(--text-espresso); color: var(--bg-sand); }
+    .col-highlight { background: rgba(244, 185, 66, 0.25); font-weight: 700; }
+
+    /* Галерея расцветок и Конфигуратор */
+    .gallery-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
+      background: var(--bg-card); border: 2px solid var(--text-espresso); border-radius: 16px;
+      padding: 26px; margin-bottom: 32px; box-shadow: var(--shadow-warm);
+    }
+    .gallery-preview {
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border-bronze);
+      background: var(--bg-alt); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-preview img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.25s ease; }
+    .swatch-dot {
+      display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px;
+      vertical-align: middle; border: 1px solid rgba(0,0,0,0.25);
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .price-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border: 2px solid var(--accent-amber); background: rgba(255, 251, 242, 0.88); }
+    .price-val { font-size: 32px; font-weight: 700; margin: 10px 0; }
+    .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 18px; margin-left: 8px; font-weight: 400; }
+    .config-box { background: var(--bg-alt); border: 2px solid var(--text-espresso); border-radius: 16px; padding: 30px; margin-top: 36px; }
+    .opt-group { margin-bottom: 22px; }
+    .opt-group label.group-title { display: block; font-weight: 700; margin-bottom: 10px; }
+    .radio-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .radio-pill {
+      background: var(--bg-card); border: 1.5px solid var(--border-bronze); padding: 9px 15px;
+      border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;
+    }
+    .radio-pill.selected { border-color: var(--accent-amber); background: #FFF4E2; font-weight: 700; }
+
+    /* ПОЛНОСТРАНИЧНЫЙ ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ */
+    .profile-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(247, 239, 224, 0.94);
+      backdrop-filter: blur(12px); z-index: 300; overflow-y: auto; padding: 28px 0 60px;
+    }
+    .profile-overlay.open { display: block; }
+    .profile-layout {
+      display: grid; grid-template-columns: 260px 1fr; gap: 28px; margin-top: 24px; align-items: start;
+    }
+    .profile-sidebar {
+      background: var(--bg-card); border: 2px solid var(--text-espresso); border-radius: 14px; padding: 16px;
+    }
+    .p-nav-btn {
+      width: 100%; text-align: left; padding: 12px 14px; border: none; background: transparent;
+      border-radius: 8px; font-weight: 600; color: var(--text-espresso); cursor: pointer;
+      display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 14px;
+    }
+    .p-nav-btn:hover { background: var(--bg-alt); }
+    .p-nav-btn.active { background: var(--text-espresso); color: var(--accent-ochre); }
+    .profile-panel {
+      background: var(--bg-card); border: 2px solid var(--text-espresso); border-radius: 16px;
+      padding: 32px; box-shadow: var(--shadow-warm);
+    }
+    .p-tab-pane { display: none; }
+    .p-tab-pane.active { display: block; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text-muted); }
+    .form-field {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border-bronze); border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9); font-size: 14px; color: var(--text-espresso); margin-bottom: 14px;
+    }
+    .form-field:focus { outline: none; border-color: var(--accent-amber); }
+
+    /* Визуальная банковская карта */
+    .bank-card-visual {
+      background: linear-gradient(135deg, #2A1E17 0%, #4A3528 60%, #E88D2A 140%);
+      color: #F9F4EB; border-radius: 14px; padding: 24px; max-width: 380px; margin-bottom: 22px;
+      box-shadow: 0 10px 24px rgba(42, 30, 23, 0.22);
+    }
+    .card-chip { width: 38px; height: 28px; background: var(--accent-ochre); border-radius: 5px; margin-bottom: 18px; }
+    .card-num-disp { font-family: monospace; font-size: 20px; letter-spacing: 2px; margin-bottom: 18px; }
+    .card-meta-disp { display: flex; justify-content: space-between; font-size: 12px; text-transform: uppercase; opacity: 0.9; }
+
+    footer { background: var(--text-espresso); color: var(--bg-sand); padding: 48px 0; text-align: center; }
+    footer a { color: var(--accent-ochre); text-decoration: none; margin: 0 12px; }
+
+    @media (max-width: 860px) {
+      .hero, .transport-display, .gallery-box, .profile-layout { grid-template-columns: 1fr; }
+      .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+      .crest-hex-lg { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+<canvas id="hex-canvas"></canvas>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="#" class="logo-box">
+      <img src="image_0fvmpf.png" alt="~cooldown&relax~ Crest" class="logo-crest-thumb" />
+      <div>
+        <strong class="brand-font" style="font-size: 18px;">~cooldown&relax~</strong>
+        <div style="font-size: 11px; color: var(--text-muted);">Ad minima usque cogitatum</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+        <button class="lang-btn" onclick="setLang('ru')" id="btn-ru">RU</button>
+      </div>
+      <button class="btn btn-outline" style="padding: 8px 16px;" onclick="toggleProfilePage(true)" data-i18n="nav_profile">Profile</button>
+      <a href="#configure" class="btn btn-primary" style="padding: 8px 16px;" data-i18n="nav_reserve">Reserve Early Bird</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="badge" data-i18n="hero_badge">Kickstarter Pre-Launch • Limited First Batch</span>
+      <h1 data-i18n="hero_title">One Modular System for Around-the-World Travel.</h1>
+      <div class="motto" data-i18n="hero_motto">“Ad minima usque cogitatum” — Thought out down to the smallest detail.</div>
+      <p data-i18n="hero_desc">
+        Seamless transformation from an IATA Carry-On (38L) to a 55L Expedition Pack. Powered by a 3D-printed auxetic honeycomb spine and a load-bearing tactical vest with zero shoulder straps.
+      </p>
+      <div class="hero-btns">
+        <a href="#configure" class="btn btn-primary" data-i18n="hero_cta1">Pre-Order Now — Save up to 35%</a>
+        <a href="#engineering" class="btn btn-outline" data-i18n="hero_cta2">View Technical Blueprint</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="image_0fvmpf.png" alt="~cooldown&relax~ Travel Universe" />
+      <small style="color: var(--text-muted);" data-i18n="hero_caption">9 Horizons • Golden Hour Edition • Strapless Docking</small>
+    </div>
+  </div>
+
+  <!-- 9 ВИДОВ ТРАНСПОРТА ИЗ ЛОГОТИПА -->
+  <section id="horizons">
+    <div class="sec-head">
+      <span class="badge" data-i18n="hor_badge">9 Modes of Movement</span>
+      <h2 data-i18n="hor_title">Built for Every Horizon on Our Emblem</h2>
+      <p data-i18n="hor_sub">Select any travel scenario from the ~cooldown&relax~ crest to see how the system adapts.</p>
+    </div>
+
+    <div class="transport-tabs" id="transport-tabs"></div>
+
+    <div class="transport-display">
+      <div class="crest-hex-lg" id="t-icon" style="background-position: 50% 9%;"></div>
+      <div>
+        <div class="t-tag" id="t-tag">COMMERCIAL & BUSH AVIATION</div>
+        <h3 id="t-title">IATA Carry-On Ready — Zero Baggage Fees</h3>
+        <p id="t-desc" style="color: var(--text-muted);"></p>
+      </div>
+    </div>
+  </section>
+  <!-- ИНЖЕНЕРИЯ И МЕТРИКИ -->
+  <section id="engineering">
+    <div class="sec-head">
+      <span class="badge" data-i18n="eng_badge">Engineering Breakdown</span>
+      <h2 data-i18n="eng_title">Built Like Precision Gear</h2>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3 data-i18n="f1_t">3D Auxetic Honeycomb Spine</h3>
+        <p style="color: var(--text-muted); font-size: 14px;" data-i18n="f1_d">Printed in flexible TPU 95A with graded hexagonal cells. Expands in height and width.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3 data-i18n="f2_t">Origami Accordion Gussets</h3>
+        <p style="color: var(--text-muted); font-size: 14px;" data-i18n="f2_d">Twin clamshell halves open 180° via YKK AquaGuard zipper. Expands depth from 21 to 30 cm.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3 data-i18n="f3_t">Strapless Vest Docking</h3>
+        <p style="color: var(--text-muted); font-size: 14px;" data-i18n="f3_d">Zero dangling straps. Four 38mm webbing anchors with metal quick-release buckles lock onto the vest.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <h3 data-i18n="f4_t">3-Snap Inflatable Collar</h3>
+        <p style="color: var(--text-muted); font-size: 14px;" data-i18n="f4_d">Color-matched anatomical U-shaped neck pillow attached via 3 metal snaps. Inflates in 3 breaths.</p>
+      </div>
+    </div>
+
+    <div class="mode-switch-bar">
+      <button class="t-tab active" id="mode-38-btn" onclick="setVolumeMode(38)">38L — IATA Carry-On</button>
+      <button class="t-tab" id="mode-55-btn" onclick="setVolumeMode(55)">55L — Expedition Mode</button>
+    </div>
+
+    <table class="metrics-table">
+      <thead>
+        <tr>
+          <th data-i18n="tbl_axis">Axis (DWG NO: CDR-BP-2026-REV.C)</th>
+          <th>38L (IATA Carry-On)</th>
+          <th>55L (Expedition)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td data-i18n="tbl_h">Height</td><td class="col-38 col-highlight">54 cm</td><td class="col-55">64 cm</td></tr>
+        <tr><td data-i18n="tbl_w">Width</td><td class="col-38 col-highlight">34 cm</td><td class="col-55">42 cm</td></tr>
+        <tr><td data-i18n="tbl_d">Depth</td><td class="col-38 col-highlight">21 cm</td><td class="col-55">30 cm</td></tr>
+        <tr><td data-i18n="tbl_wt">Weight</td><td class="col-38 col-highlight">1.65 kg</td><td class="col-55">1.65 kg</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ГАЛЕРЕЯ РАСЦВЕТОК И КОНФИГУРАТОР -->
+  <section id="configure">
+    <div class="sec-head">
+      <span class="badge" data-i18n="cfg_badge">Kickstarter Pre-Launch Reservation</span>
+      <h2 data-i18n="cfg_title">Configure Your ~cooldown&relax~ Kit</h2>
+      <p data-i18n="cfg_sub">Reserve your spot in the first batch. No payment required today.</p>
+    </div>
+
+    <div class="gallery-box">
+      <div class="gallery-preview">
+        <img id="colorway-img" src="image_0fvmpf.png" alt="Backpack Colorway Preview" />
+      </div>
+      <div>
+        <span class="badge" data-i18n="gal_badge">Signature Colorways</span>
+        <h3 id="gal-title" style="font-size: 24px; margin-bottom: 10px;">Desert Sand / Espresso Bronze</h3>
+        <p id="gal-desc" style="color: var(--text-muted); margin-bottom: 20px; font-size: 15px;">
+          Warm sand Cordura 1000D paired with dark espresso bronze hardware and golden hour TPU honeycomb spine.
+        </p>
+        <div class="radio-row" id="gallery-pills">
+          <div class="radio-pill selected" onclick="selectColorway(0)">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #E6D2B5 50%, #2A1E17 50%);"></span>Desert Sand
+          </div>
+          <div class="radio-pill" onclick="selectColorway(1)">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #E88D2A 50%, #1C1C1E 50%);"></span>Sunset Amber
+          </div>
+          <div class="radio-pill" onclick="selectColorway(2)">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #F8F9FA 50%, #4A5D6E 50%);"></span>Optic White
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card price-card">
+        <div>
+          <small style="color: var(--accent-amber-hover); font-weight: 700;">EDITION 01 • -30%</small>
+          <h3>Core Backpack (38–55L)</h3>
+          <div class="price-val">$189 <span class="price-old">$270</span></div>
+          <p style="font-size: 14px; color: var(--text-muted);" data-i18n="p1_d">Transformer Backpack, 3D Auxetic Spine, Inflatable Neck Pillow & TSA Lock.</p>
+        </div>
+        <button class="btn btn-outline" style="margin-top: 20px;" onclick="selectKit('Core Backpack (38-55L)', 189)" data-i18n="btn_select">Select Core Pack</button>
+      </div>
+
+      <div class="card price-card featured">
+        <div>
+          <small style="color: var(--accent-amber-hover); font-weight: 700;">MOST POPULAR • -31%</small>
+          <h3>Nomad Vest System</h3>
+          <div class="price-val">$269 <span class="price-old">$390</span></div>
+          <p style="font-size: 14px; color: var(--text-muted);" data-i18n="p2_d">Core 38–55L Backpack + Load-Bearing Tactical Vest with 4 quick-release buckles.</p>
+        </div>
+        <button class="btn btn-primary" style="margin-top: 20px;" onclick="selectKit('Nomad Vest System', 269)" data-i18n="btn_select">Select Nomad System</button>
+      </div>
+
+      <div class="card price-card">
+        <div>
+          <small style="color: var(--accent-amber-hover); font-weight: 700;">EDITION 03 • -35%</small>
+          <h3>Full Travel Ecosystem</h3>
+          <div class="price-val">$379 <span class="price-old">$580</span></div>
+          <p style="font-size: 14px; color: var(--text-muted);" data-i18n="p3_d">Backpack + Vest + Vacuum Cubes, USB-C Pump, Kettle 1.0L & Heated Lunchbox 1.5L.</p>
+        </div>
+        <button class="btn btn-outline" style="margin-top: 20px;" onclick="selectKit('Full Travel Ecosystem', 379)" data-i18n="btn_select">Select Full Ecosystem</button>
+      </div>
+    </div>
+
+    <div class="config-box">
+      <div class="opt-group">
+        <label class="group-title" data-i18n="opt_color">1. Colorway (Golden Hour & Classic Series)</label>
+        <div class="radio-row" id="color-options">
+          <div class="radio-pill selected" onclick="selectColorway(0)">Desert Sand / Espresso Bronze</div>
+          <div class="radio-pill" onclick="selectColorway(1)">Sunset Amber / Jet Black</div>
+          <div class="radio-pill" onclick="selectColorway(2)">Optic White / Horizon Slate</div>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <label class="group-title" data-i18n="opt_size">2. Tactical Vest Size</label>
+        <div class="radio-row" id="size-options">
+          <div class="radio-pill" onclick="pickOption(this, 'size', 'S (88–96 cm)')">Small (S) — 88–96 cm</div>
+          <div class="radio-pill selected" onclick="pickOption(this, 'size', 'M (96–104 cm)')">Medium (M) — 96–104 cm</div>
+          <div class="radio-pill" onclick="pickOption(this, 'size', 'L (104–112 cm)')">Large (L) — 104–112 cm</div>
+          <div class="radio-pill" onclick="pickOption(this, 'size', 'XL (112–122 cm)')">Extra Large (XL) — 112–122 cm</div>
+        </div>
+      </div>
+
+      <div id="quick-contact-box" class="form-grid-2" style="margin-bottom: 14px;">
+        <div>
+          <label class="field-label" data-i18n="lbl_qname">Your Name *</label>
+          <input class="form-field" type="text" id="q-name" placeholder="Alex Mercer" style="margin-bottom:0;">
+        </div>
+        <div>
+          <label class="field-label" data-i18n="lbl_qemail">Email for Early Bird Invite *</label>
+          <input class="form-field" type="email" id="q-email" placeholder="alex@example.com" style="margin-bottom:0;">
+        </div>
+      </div>
+
+      <div style="padding: 16px; background: var(--bg-card); border-radius: 8px; margin-bottom: 18px; border: 1px solid var(--border-bronze);">
+        <strong data-i18n="selected_lbl">Selected:</strong> <span id="summary-text">Nomad Vest System — $269 • Desert Sand / Espresso Bronze • M (96–104 cm)</span>
+        <div id="profile-autofill-note" style="font-size: 13px; color: var(--accent-amber-hover); margin-top: 6px; display: none;"></div>
+      </div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+        <button class="btn btn-primary" id="submit-order-btn" onclick="submitReservation()" data-i18n="btn_lock">Lock In Early Bird Reservation</button>
+        <button class="btn btn-outline" onclick="toggleProfilePage(true)" data-i18n="btn_edit_prof">Edit Full Profile & Measurements</button>
+      </div>
+      <div id="confirm-msg" style="display:none; margin-top: 16px; padding: 12px; border-radius: 8px; background: #E9F7EF; color: #1E6B34; font-weight: 600;"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <div style="margin-bottom: 16px;">
+      <a href="#">Telegram</a>
+      <a href="#">YouTube</a>
+      <a href="#">E-mail</a>
+    </div>
+    <div class="brand-font" style="font-size: 20px; color: var(--accent-ochre);">~cooldown&relax~</div>
+    <div style="font-size: 13px; opacity: 0.8; margin: 6px 0 16px;">Ad minima usque cogitatum</div>
+    <div style="font-size: 12px; opacity: 0.6;">© 2026 ~cooldown&relax~ Modular Travel Gear.</div>
+  </div>
+</footer>
+
+<!-- ПОЛНОСТРАНИЧНЫЙ ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ -->
+<div class="profile-overlay" id="profile-page">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-bronze); padding-bottom: 16px;">
+      <div class="logo-box">
+        <div class="logo-hex">👤</div>
+        <div>
+          <strong class="brand-font" style="font-size: 20px;" data-i18n="prof_page_title">Traveler Profile & Gear Fit</strong>
+          <div style="font-size: 12px; color: var(--text-muted);" data-i18n="prof_page_sub">All fields auto-sync with your ~cooldown&relax~ pre-order</div>
+        </div>
+      </div>
+      <button class="btn btn-outline" onclick="toggleProfilePage(false)" data-i18n="btn_back_site">← Back to Store</button>
+    </div>
+
+    <div class="profile-layout">
+      <aside class="profile-sidebar">
+        <button class="p-nav-btn active" onclick="switchProfileTab('personal', this)" data-i18n="tab_personal">🪪 Personal Details</button>
+        <button class="p-nav-btn" onclick="switchProfileTab('body', this)" data-i18n="tab_body">📐 Body & Gear Sizing</button>
+        <button class="p-nav-btn" onclick="switchProfileTab('shipping', this)" data-i18n="tab_shipping">📦 Shipping Address</button>
+        <button class="p-nav-btn" onclick="switchProfileTab('payment', this)" data-i18n="tab_payment">💳 Payment Method</button>
+      </aside>
+
+      <div class="profile-panel">
+        <!-- ВКЛАДКА 1: Личные данные -->
+        <div class="p-tab-pane active" id="pane-personal">
+          <h3 style="margin-bottom: 18px;" data-i18n="tab_personal">🪪 Personal Details</h3>
+          <div class="form-grid-3">
+            <div>
+              <label class="field-label" data-i18n="lbl_prefix">Prefix</label>
+              <select class="form-field" id="pf-prefix">
+                <option value="Mr.">Mr.</option>
+                <option value="Ms.">Ms.</option>
+                <option value="Mrs.">Mrs.</option>
+                <option value="Mx.">Mx.</option>
+                <option value="Dr.">Dr.</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_fname">First Name *</label>
+              <input class="form-field" type="text" id="pf-fname" placeholder="Alex">
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_lname">Last Name *</label>
+              <input class="form-field" type="text" id="pf-lname" placeholder="Mercer">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" data-i18n="lbl_gender">Gender</label>
+              <select class="form-field" id="pf-gender">
+                <option value="Male">Male / Мужской</option>
+                <option value="Female">Female / Женский</option>
+                <option value="Non-binary">Non-binary / Другой</option>
+                <option value="Prefer not to say">Prefer not to say / Не указывать</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_age">Age (Years)</label>
+              <input class="form-field" type="number" min="14" max="110" id="pf-age" placeholder="32">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" data-i18n="lbl_email">Email Address *</label>
+              <input class="form-field" type="email" id="pf-email" placeholder="alex@example.com">
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_phone">Phone / Telegram</label>
+              <input class="form-field" type="tel" id="pf-phone" placeholder="+1 555 019 2834">
+            </div>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: Антропометрия -->
+        <div class="p-tab-pane" id="pane-body">
+          <h3 style="margin-bottom: 8px;" data-i18n="tab_body">📐 Body & Gear Sizing</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;" data-i18n="body_hint">
+            Used to calibrate your 3D Auxetic Spine curvature and recommend the exact Tactical Vest fit.
+          </p>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" data-i18n="lbl_height">Height (cm)</label>
+              <input class="form-field" type="number" min="130" max="230" id="pf-height" placeholder="178" oninput="recommendVestSize()">
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_weight">Weight (kg)</label>
+              <input class="form-field" type="number" min="35" max="200" id="pf-weight" placeholder="76" oninput="recommendVestSize()">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" data-i18n="lbl_clothing">Clothing Size (Apparel / Vest)</label>
+              <select class="form-field" id="pf-clothing" onchange="recommendVestSize()">
+                <option value="XS">XS (42–44 EU)</option>
+                <option value="S">S (46 EU)</option>
+                <option value="M" selected>M (48–50 EU)</option>
+                <option value="L">L (52 EU)</option>
+                <option value="XL">XL (54–56 EU)</option>
+                <option value="XXL">XXL (58+ EU)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_foot">Foot Length (mm) / Shoe Size (EU)</label>
+              <input class="form-field" type="text" id="pf-foot" placeholder="275 mm / 43 EU">
+            </div>
+          </div>
+
+          <div id="vest-rec-banner" style="padding: 14px; background: var(--bg-alt); border-radius: 10px; border: 1px solid var(--accent-amber); font-size: 14px;">
+            Recommended Tactical Vest Size: <strong>Medium (M) — 96–104 cm</strong>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 3: Адрес доставки -->
+        <div class="p-tab-pane" id="pane-shipping">
+          <h3 style="margin-bottom: 18px;" data-i18n="tab_shipping">📦 Shipping Address</h3>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" data-i18n="lbl_country">Country</label>
+              <input class="form-field" type="text" id="pf-country" placeholder="United States / Russia / Germany">
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_city">City</label>
+              <input class="form-field" type="text" id="pf-city" placeholder="New York">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" data-i18n="lbl_zip">Postal / ZIP Code</label>
+              <input class="form-field" type="text" id="pf-zip" placeholder="10001">
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_street">Street, Building, Apt</label>
+              <input class="form-field" type="text" id="pf-street" placeholder="742 Evergreen Terrace, Apt 4B">
+            </div>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 4: Способ оплаты -->
+        <div class="p-tab-pane" id="pane-payment">
+          <h3 style="margin-bottom: 14px;" data-i18n="tab_payment">💳 Payment Method</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;" data-i18n="pay_hint">
+            No charges are made today. Card details are stored locally in your browser for fast Kickstarter checkout.
+          </p>
+
+          <div class="bank-card-visual">
+            <div class="card-chip"></div>
+            <div class="card-num-disp" id="disp-card-num">•••• •••• •••• ••••</div>
+            <div class="card-meta-disp">
+              <span id="disp-card-holder">CARDHOLDER NAME</span>
+              <span id="disp-card-exp">MM/YY</span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" data-i18n="lbl_card_num">Card Number</label>
+              <input class="form-field" type="text" maxlength="19" id="pf-card-num" placeholder="4532 •••• •••• 8841" oninput="updateCardPreview()">
+            </div>
+            <div>
+              <label class="field-label" data-i18n="lbl_card_holder">Cardholder Name</label>
+              <input class="form-field" type="text" id="pf-card-holder" placeholder="ALEX MERCER" oninput="updateCardPreview()">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" data-i18n="lbl_card_exp">Expiry Date (MM/YY)</label>
+              <input class="form-field" type="text" maxlength="5" id="pf-card-exp" placeholder="09/29" oninput="updateCardPreview()">
+            </div>
+            <div>
+              <label class="field-label">CVC / CVV (Not stored)</label>
+              <input class="form-field" type="password" maxlength="4" placeholder="•••">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-bronze); display: flex; gap: 12px; align-items: center;">
+          <button class="btn btn-primary" onclick="saveFullProfile()" data-i18n="btn_save_all">Save All Profile Settings</button>
+          <span id="profile-saved-toast" style="display:none; color: #1E6B34; font-weight: 600; font-size: 14px;">✓ Saved!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('hex-canvas');
+  const ctx = canvas.getContext('2d');
+  let mouse = { x: -1000, y: -1000 };
+  const hexPalette = [
+    'rgba(244, 185, 66, 0.34)',
+    'rgba(232, 141, 42, 0.28)',
+    'rgba(74, 93, 110, 0.20)',
+    'rgba(230, 200, 155, 0.45)',
+    'rgba(217, 130, 43, 0.24)'
+  ];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  resizeCanvas();
+
+  function drawHexGrid() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const r = 48;
+    const dx = r * 1.5;
+    const dy = r * Math.sqrt(3);
+    const cols = Math.ceil(canvas.width / dx) + 2;
+    const rows = Math.ceil(canvas.height / dy) + 2;
+
+    for (let col = 0; col < cols; col++) {
+      for (let row = 0; row < rows; row++) {
+        const cx = col * dx;
+        const cy = row * dy + (col % 2 === 1 ? dy / 2 : 0);
+        const dist = Math.hypot(cx - mouse.x, cy - mouse.y);
+        const hoverBoost = dist < 190 ? (1 - dist / 190) * 0.42 : 0;
+
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (Math.PI / 3) * i;
+          const vx = cx + r * Math.cos(angle);
+          const vy = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
+
+        const colorIdx = (col * 7 + row * 13) % hexPalette.length;
+        ctx.fillStyle = hoverBoost > 0
+          ? `rgba(232, 141, 42, ${0.28 + hoverBoost})`
+          : hexPalette[colorIdx];
+        ctx.fill();
+
+        ctx.strokeStyle = hoverBoost > 0
+          ? `rgba(42, 30, 23, ${0.22 + hoverBoost * 0.6})`
+          : 'rgba(42, 30, 23, 0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(drawHexGrid);
+  }
+  drawHexGrid();
+
+  let currentLang = 'en';
+  let currentTransport = 0;
+  let currentColorIdx = 0;
+  let state = { kit: 'Nomad Vest System', price: 269, color: 'Desert Sand / Espresso Bronze', size: 'M (96–104 cm)' };
+  const transports = [
+    { pos: "50% 9%",  en: { tab: "Air Travel", tag: "COMMERCIAL & BUSH AVIATION", title: "IATA Carry-On Ready — Zero Baggage Fees", desc: "In 38L mode (54×34×21 cm), the pack fits overhead bins worldwide. The 3-snap inflatable collar replaces bulky neck pillows, while 180° clamshell opening speeds up airport security." }, ru: { tab: "Авиаперелеты", tag: "ЛАЙНЕРЫ И МАЛАЯ АВИАЦИЯ", title: "Формат IATA Carry-On — Без доплат за багаж", desc: "В базовом режиме 38L (54×34×21 см) рюкзак проходит в ручную кладь большинства авиакомпаний мира. Встроенная надувная подушка на 3 кнопках заменяет дорожные аксессуары, а раскрытие на 180° ускоряет досмотр." } },
+    { pos: "76% 21%", en: { tab: "Mountain Trekking", tag: "HIGH-ALTITUDE EXPEDITIONS", title: "55L Expedition Mode & Auxetic Spine", desc: "Unzip the expansion gussets before hitting the trail: the flexible 3D TPU honeycomb spine adapts to your back curvature, while YKK AquaGuard zippers seal out snow and mountain mist." }, ru: { tab: "Треккинг и горы", tag: "ГОРНЫЕ ЭКСПЕДИЦИИ", title: "Режим 55L и ауксетическая 3D-спинка", desc: "Перед выходом на маршрут расстегните молнии расширения: гибкая 3D-спинка с сотами адаптируется под изгиб спины, а герметичные молнии YKK AquaGuard защитят вещи от снега и тумана." } },
+    { pos: "91% 42%", en: { tab: "High-Speed Rail", tag: "INTERCITY EXPRESS TRAINS", title: "Zero-Snag Boarding & Overhead Rack Fit", desc: "Narrow train aisles are effortless with strapless vest docking. No dangling shoulder straps get caught on seats, and the pack slides smoothly onto overhead luggage racks." }, ru: { tab: "Скоростные поезда", tag: "ЭКСПРЕССЫ И Ж/Д МАРШРУТЫ", title: "Мгновенная посадка без цепляющихся лямок", desc: "Узкие проходы вагонов больше не проблема. Благодаря отсутствию болтающихся плечевых лямок рюкзак не цепляется за кресла и легко убирается на верхнюю багажную полку одним движением." } },
+    { pos: "91% 65%", en: { tab: "Coach & Overland Bus", tag: "LONG-DISTANCE ROAD ROUTES", title: "Self-Contained Hot Meals at Any Stop", desc: "Paired with the Full Travel Ecosystem (1.5L heated lunchbox & 1.0L foldable kettle), you can prepare hot food and tea during brief highway stops without relying on roadside diners." }, ru: { tab: "Автобусные туры", tag: "МЕЖДУГОРОДНИЕ ПЕРЕЕЗДЫ", title: "Полная автономия и горячий обед в пути", desc: "Интеграция с модулем Full Travel Ecosystem (термоланчбокс с подогревом 1.5 л и складной чайник 1.0 л) позволяет организовать горячий обед на любой короткой остановке." } },
+    { pos: "76% 86%", en: { tab: "Campervans & RVs", tag: "VANLIFE & OVERLANDING", title: "Modular Order in Compact Living Spaces", desc: "Every centimeter counts in a campervan. Vacuum cubes with a USB-C pump compress clothing by 50%, while anchor points keep gear rattle-free on rough off-road tracks." }, ru: { tab: "Автодома и кемперы", tag: "VANLIFE И АВТОПУТЕШЕСТВИЯ", title: "Модульный порядок в ограниченном пространстве", desc: "В автодоме важен каждый сантиметр. Вакуумные кубы с USB-C насосом сжимают одежду вдвое, а система креплений позволяет жестко фиксировать модули внутри салона." } },
+    { pos: "50% 91%", en: { tab: "Motorcycling", tag: "TWO-WHEEL TOURING", title: "Zero Wind Drag & Rigid Body Lock", desc: "Standard backpacks pull on your shoulders at highway speeds. The tactical vest with 4 metal quick-release buckles locks the pack flush against your torso like an aerodynamic shell." }, ru: { tab: "Мотопутешествия", tag: "ДАЛЬНИЕ МОТОПРОБЕГИ", title: "Нулевая парусность и жесткая фиксация", desc: "Обычные рюкзаки на скорости тянут плечи назад. Разгрузочный жилет с 4 металлическими быстросъемными пряжками притягивает рюкзак к корпусу, превращая его в аэродинамический монолит." } },
+    { pos: "24% 86%", en: { tab: "Hitchhiking", tag: "FREE-SPIRIT BACKPACKING", title: "All-Day Standing Comfort & Instant Access", desc: "When waiting hours by the roadside, the load-bearing vest shifts weight off your spine. Chest pockets keep water, passport, and snacks accessible without taking off your pack." }, ru: { tab: "Автостоп", tag: "ВОЛЬНЫЙ БЭКПЭКИНГ", title: "Комфорт при долгом ожидании на трассе", desc: "Когда приходится часами стоять на обочине, разгрузочный жилет снимает нагрузку с позвоночника. Доступ к воде, документам и перекусу в карманах жилета не требует снимать рюкзак." } },
+    { pos: "9% 65%",  en: { tab: "Urban Exploration", tag: "CITY WALKING & METRO", title: "2-Second Front Carry & Anti-Theft Lock", desc: "In crowded subways or markets, unclip the pack from your vest in 2 seconds and snap it to your front. Integrated TSA lock and hidden pockets keep valuables safe." }, ru: { tab: "Городской туризм", tag: "МЕГАПОЛИСЫ И МЕТРО", title: "Перестегивание на грудь за 2 секунды", desc: "В плотном потоке людей или в метро отстегните рюкзак от жилета за 2 секунды и перевесьте на грудь. Встроенный замок TSA Lock и потайные карманы защищают технику от карманников." } },
+    { pos: "9% 42%",  en: { tab: "Sailing & Cruises", tag: "MARINE & YACHTING", title: "Salt-Spray Protection & Cabin Stowage", desc: "Hard suitcases don't belong on yachts. The flexible clamshell stows flat in tight lockers, while waterproof fabrics shield electronics from sea spray during tender transfers." }, ru: { tab: "Яхтинг и круизы", tag: "МОРСКИЕ ПУТЕШЕСТВИЯ", title: "Влагозащита и компактность в каюте", desc: "На яхте нет места для жестких чемоданов. В сложенном состоянии система занимает минимум места в рундуке, а влагозащитные материалы берегут вещи от морских брызг." } }
+  ];
+  const i18n = {
+    en: {
+      nav_profile: "Profile", nav_reserve: "Reserve Early Bird",
+      hero_badge: "Kickstarter Pre-Launch • Limited First Batch",
+      hero_title: "One Modular System for Around-the-World Travel.",
+      hero_motto: "“Ad minima usque cogitatum” — Thought out down to the smallest detail.",
+      hero_desc: "Seamless transformation from an IATA Carry-On (38L) to a 55L Expedition Pack. Powered by a 3D-printed auxetic honeycomb spine and a load-bearing tactical vest with zero shoulder straps.",
+      hero_cta1: "Pre-Order Now — Save up to 35%", hero_cta2: "View Technical Blueprint",
+      hero_caption: "9 Horizons • Golden Hour Edition • Strapless Docking",
+      hor_badge: "9 Modes of Movement", hor_title: "Built for Every Horizon on Our Emblem",
+      hor_sub: "Select any travel scenario from the ~cooldown&relax~ crest to see how the system adapts.",
+      eng_badge: "Engineering Breakdown", eng_title: "Built Like Precision Gear",
+      f1_t: "3D Auxetic Honeycomb Spine", f1_d: "Printed in flexible TPU 95A with graded hexagonal cells. Expands in height and width.",
+      f2_t: "Origami Accordion Gussets", f2_d: "Twin clamshell halves open 180° via YKK AquaGuard zipper. Expands depth from 21 to 30 cm.",
+      f3_t: "Strapless Vest Docking", f3_d: "Zero dangling straps. Four 38mm webbing anchors with metal quick-release buckles lock onto the vest.",
+      f4_t: "3-Snap Inflatable Collar", f4_d: "Color-matched anatomical U-shaped neck pillow attached via 3 metal snaps. Inflates in 3 breaths.",
+      tbl_axis: "Axis (DWG NO: CDR-BP-2026-REV.C)", tbl_h: "Height", tbl_w: "Width", tbl_d: "Depth", tbl_wt: "Weight",
+      cfg_badge: "Kickstarter Pre-Launch Reservation", cfg_title: "Configure Your ~cooldown&relax~ Kit",
+      cfg_sub: "Reserve your spot in the first batch. No payment required today.",
+      gal_badge: "Signature Colorways",
+      p1_d: "Transformer Backpack, 3D Auxetic Spine, Inflatable Neck Pillow & TSA Lock.",
+      p2_d: "Core 38–55L Backpack + Load-Bearing Tactical Vest with 4 quick-release buckles.",
+      p3_d: "Backpack + Vest + Vacuum Cubes, USB-C Pump, Kettle 1.0L & Heated Lunchbox 1.5L.",
+      btn_select: "Select Kit", opt_color: "1. Colorway (Golden Hour & Classic Series)",
+      opt_size: "2. Tactical Vest Size", selected_lbl: "Selected:",
+      lbl_qname: "Your Name *", lbl_qemail: "Email for Early Bird Invite *",
+      btn_lock: "Lock In Early Bird Reservation", btn_edit_prof: "Edit Full Profile & Measurements",
+      prof_page_title: "Traveler Profile & Gear Fit", prof_page_sub: "All fields auto-sync with your ~cooldown&relax~ pre-order",
+      btn_back_site: "← Back to Store", tab_personal: "🪪 Personal Details", tab_body: "📐 Body & Gear Sizing",
+      tab_shipping: "📦 Shipping Address", tab_payment: "💳 Payment Method",
+      lbl_prefix: "Prefix", lbl_fname: "First Name *", lbl_lname: "Last Name *",
+      lbl_gender: "Gender", lbl_age: "Age (Years)", lbl_email: "Email Address *", lbl_phone: "Phone / Telegram",
+      body_hint: "Used to calibrate your 3D Auxetic Spine curvature and recommend the exact Tactical Vest fit.",
+      lbl_height: "Height (cm)", lbl_weight: "Weight (kg)", lbl_clothing: "Clothing Size (Apparel / Vest)",
+      lbl_foot: "Foot Length (mm) / Shoe Size (EU)",
+      lbl_country: "Country", lbl_city: "City", lbl_zip: "Postal / ZIP Code", lbl_street: "Street, Building, Apt",
+      pay_hint: "No charges are made today. Card details are stored locally in your browser for fast Kickstarter checkout.",
+      lbl_card_num: "Card Number", lbl_card_holder: "Cardholder Name", lbl_card_exp: "Expiry Date (MM/YY)",
+      btn_save_all: "Save All Profile Settings"
+    },
+    ru: {
+      nav_profile: "Профиль", nav_reserve: "Ранний предзаказ",
+      hero_badge: "Предзапуск Kickstarter • Лимитированная первая партия",
+      hero_title: "Единая модульная система для кругосветных путешествий.",
+      hero_motto: "«Ad minima usque cogitatum» — Продумано до мельчайших деталей.",
+      hero_desc: "Мгновенная трансформация из ручной клади IATA (38L) в экспедиционный рюкзак (55L). На базе 3D-печатной ауксетической спинки и разгрузочного жилета без плечевых лямок.",
+      hero_cta1: "Предзаказ — Скидка до 35%", hero_cta2: "Технический чертеж",
+      hero_caption: "9 стихий • Серия «Золотой час» • Крепление без лямок",
+      hor_badge: "9 способов передвижения", hor_title: "Создан для каждого маршрута с нашего логотипа",
+      hor_sub: "Выберите любой сценарий путешествия с эмблемы ~cooldown&relax~, чтобы узнать об адаптации системы.",
+      eng_badge: "Инженерный разбор", eng_title: "Спроектирован как прецизионное снаряжение",
+      f1_t: "3D-спинка с ауксетическими сотами", f1_d: "Напечатана из гибкого TPU 95A с градиентными шестигранными ячейками. Расширяется в высоту и ширину.",
+      f2_t: "Складные секции «Оригами»", f2_d: "Раскрытие на 180° как чемодан на молнии YKK AquaGuard. Увеличивает глубину с 21 до 30 см.",
+      f3_t: "Стыковка с жилетом без лямок", f3_d: "Никаких болтающихся строп. Четыре 38-мм крепления с металлическими фастексами фиксируются прямо на жилете.",
+      f4_t: "Надувной воротник на 3 кнопках", f4_d: "Анатомическая U-образная подушка в цвет рюкзака крепится на 3 металлические кнопки. Надувается за 3 вдоха.",
+      tbl_axis: "Параметр (Чертеж CDR-BP-2026-REV.C)", tbl_h: "Высота", tbl_w: "Ширина", tbl_d: "Глубина", tbl_wt: "Вес",
+      cfg_badge: "Бронирование предзапуска Kickstarter", cfg_title: "Соберите свой комплект ~cooldown&relax~",
+      cfg_sub: "Забронируйте место в первой партии. Оплата сегодня не требуется.",
+      gal_badge: "Фирменные расцветки",
+      p1_d: "Рюкзак-трансформер, 3D-спинка, надувная подушка для шеи и кодовый замок TSA.",
+      p2_d: "Рюкзак 38–55L + тактический разгрузочный жилет с 4 быстросъемными пряжками.",
+      p3_d: "Рюкзак + жилет + вакуумные кубы, USB-C насос, чайник 1.0 л и ланчбокс с подогревом 1.5 л.",
+      btn_select: "Выбрать комплект", opt_color: "1. Расцветка (Серия «Золотой час» и классика)",
+      opt_size: "2. Размер тактического жилета", selected_lbl: "Выбрано:",
+      lbl_qname: "Ваше имя *", lbl_qemail: "Email для приглашения на запуск *",
+      btn_lock: "Зафиксировать цену Early Bird", btn_edit_prof: "Открыть полный профиль и замеры",
+      prof_page_title: "Профиль путешественника и замеры", prof_page_sub: "Все поля автоматически синхронизируются с вашим предзаказом",
+      btn_back_site: "← Вернуться на сайт", tab_personal: "🪪 Личные данные", tab_body: "📐 Рост, вес и размеры",
+      tab_shipping: "📦 Адрес доставки", tab_payment: "💳 Способ оплаты",
+      lbl_prefix: "Префикс", lbl_fname: "Имя *", lbl_lname: "Фамилия *",
+      lbl_gender: "Пол", lbl_age: "Возраст (лет)", lbl_email: "Электронная почта *", lbl_phone: "Телефон / Telegram",
+      body_hint: "Используется для калибровки изгиба 3D-спинки и подбора точного размера тактического жилета.",
+      lbl_height: "Рост (см)", lbl_weight: "Вес (кг)", lbl_clothing: "Размер одежды",
+      lbl_foot: "Длина стопы (мм) / Размер обуви (EU)",
+      lbl_country: "Страна", lbl_city: "Город", lbl_zip: "Почтовый индекс", lbl_street: "Улица, дом, квартира",
+      pay_hint: "Списание средств сегодня не производится. Данные карты сохраняются локально в браузере для быстрого оформления.",
+      lbl_card_num: "Номер карты", lbl_card_holder: "Имя держателя карты", lbl_card_exp: "Срок действия (MM/YY)",
+      btn_save_all: "Сохранить все настройки профиля"
+    }
+  };
+  const TELEGRAM_BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN";
+  const TELEGRAM_CHAT_ID   = "YOUR_TELEGRAM_CHAT_ID";
+  const WEB3FORMS_KEY      = "YOUR_WEB3FORMS_ACCESS_KEY";
+
+  const colorways = [
+    { name: "Desert Sand / Espresso Bronze", img: "image_0fvmpf.png", en: "Warm sand Cordura 1000D paired with dark espresso bronze hardware and golden hour TPU honeycomb spine.", ru: "Тёплый песочный Cordura 1000D в сочетании с тёмно-бронзовой фурнитурой и янтарной 3D-спинкой." },
+    { name: "Sunset Amber / Jet Black", img: "image_0fvmpf.png", en: "High-visibility sunset amber shell with matte jet-black tactical vest anchors for road and mountain safety.", ru: "Насыщенный янтарно-оранжевый корпус с матовыми чёрными стропами для высокой заметности на трассе и в горах." },
+    { name: "Optic White / Horizon Slate", img: "image_0fvmpf.png", en: "Crisp optic white composite fabric accented with cool horizon slate webbing for urban and marine travel.", ru: "Белоснежный композитный материал с прохладными серо-синими акцентами для города и морских круизов." }
+  ];
+
+  function selectColorway(idx) {
+    currentColorIdx = idx;
+    const item = colorways[idx];
+    state.color = item.name;
+    const imgEl = document.getElementById('colorway-img');
+    imgEl.style.opacity = '0.35';
+    setTimeout(() => { imgEl.src = item.img; imgEl.style.opacity = '1'; }, 140);
+    document.getElementById('gal-title').textContent = item.name;
+    document.getElementById('gal-desc').textContent = item[currentLang];
+    document.querySelectorAll('#gallery-pills .radio-pill').forEach((p, i) => p.classList.toggle('selected', i === idx));
+    document.querySelectorAll('#color-options .radio-pill').forEach((p, i) => p.classList.toggle('selected', i === idx));
+    updateSummary();
+  }
+
+  function setVolumeMode(vol) {
+    document.getElementById('mode-38-btn').classList.toggle('active', vol === 38);
+    document.getElementById('mode-55-btn').classList.toggle('active', vol === 55);
+    document.querySelectorAll('.col-38').forEach(el => el.classList.toggle('col-highlight', vol === 38));
+    document.querySelectorAll('.col-55').forEach(el => el.classList.toggle('col-highlight', vol === 55));
+  }
+
+  const PROFILE_KEY = 'cdr_full_profile_v2';
+
+  function toggleProfilePage(show) {
+    document.getElementById('profile-page').classList.toggle('open', show);
+    document.body.style.overflow = show ? 'hidden' : '';
+  }
+
+  function switchProfileTab(tabName, btnEl) {
+    document.querySelectorAll('.p-nav-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    document.querySelectorAll('.p-tab-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById('pane-' + tabName).classList.add('active');
+  }
+
+  function updateCardPreview() {
+    const rawNum = document.getElementById('pf-card-num').value.replace(/\D/g, '').substring(0, 16);
+    const formatted = rawNum.replace(/(.{4})/g, '$1 ').trim();
+    document.getElementById('pf-card-num').value = formatted;
+    document.getElementById('disp-card-num').textContent = formatted || '•••• •••• •••• ••••';
+
+    const holder = document.getElementById('pf-card-holder').value.trim();
+    document.getElementById('disp-card-holder').textContent = holder ? holder.toUpperCase() : 'CARDHOLDER NAME';
+
+    const exp = document.getElementById('pf-card-exp').value.trim();
+    document.getElementById('disp-card-exp').textContent = exp || 'MM/YY';
+  }
+
+  function recommendVestSize() {
+    const cloth = document.getElementById('pf-clothing').value;
+    const weight = parseInt(document.getElementById('pf-weight').value || '0', 10);
+    let rec = 'Medium (M) — 96–104 cm';
+    let idx = 1;
+    if (cloth === 'XS' || cloth === 'S' || (weight > 0 && weight < 65)) { rec = 'Small (S) — 88–96 cm'; idx = 0; }
+    else if (cloth === 'L' || (weight >= 85 && weight < 98)) { rec = 'Large (L) — 104–112 cm'; idx = 2; }
+    else if (cloth === 'XL' || cloth === 'XXL' || weight >= 98) { rec = 'Extra Large (XL) — 112–122 cm'; idx = 3; }
+
+    document.getElementById('vest-rec-banner').innerHTML = currentLang === 'ru'
+      ? `Рекомендуемый размер тактического жилета: <strong>${rec}</strong>`
+      : `Recommended Tactical Vest Size: <strong>${rec}</strong>`;
+
+    const sizePills = document.querySelectorAll('#size-options .radio-pill');
+    if (sizePills[idx]) pickOption(sizePills[idx], 'size', rec);
+  }
+
+  function getProfileData() {
+    return {
+      prefix: document.getElementById('pf-prefix').value,
+      fname: document.getElementById('pf-fname').value.trim(),
+      lname: document.getElementById('pf-lname').value.trim(),
+      gender: document.getElementById('pf-gender').value,
+      age: document.getElementById('pf-age').value.trim(),
+      email: document.getElementById('pf-email').value.trim(),
+      phone: document.getElementById('pf-phone').value.trim(),
+      height: document.getElementById('pf-height').value.trim(),
+      weight: document.getElementById('pf-weight').value.trim(),
+      clothing: document.getElementById('pf-clothing').value,
+      foot: document.getElementById('pf-foot').value.trim(),
+      country: document.getElementById('pf-country').value.trim(),
+      city: document.getElementById('pf-city').value.trim(),
+      zip: document.getElementById('pf-zip').value.trim(),
+      street: document.getElementById('pf-street').value.trim(),
+      cardLast4: document.getElementById('pf-card-num').value.replace(/\s+/g, '').slice(-4),
+      cardHolder: document.getElementById('pf-card-holder').value.trim(),
+      cardExp: document.getElementById('pf-card-exp').value.trim()
+    };
+  }
+
+  function saveFullProfile() {
+    const data = getProfileData();
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
+    applyProfileToUI(data);
+    const toast = document.getElementById('profile-saved-toast');
+    toast.style.display = 'inline';
+    setTimeout(() => { toast.style.display = 'none'; }, 2500);
+  }
+  function applyProfileToUI(data) {
+    if (!data) return;
+    if (data.prefix) document.getElementById('pf-prefix').value = data.prefix;
+    if (data.fname) document.getElementById('pf-fname').value = data.fname;
+    if (data.lname) document.getElementById('pf-lname').value = data.lname;
+    if (data.gender) document.getElementById('pf-gender').value = data.gender;
+    if (data.age) document.getElementById('pf-age').value = data.age;
+    if (data.email) document.getElementById('pf-email').value = data.email;
+    if (data.phone) document.getElementById('pf-phone').value = data.phone;
+    if (data.height) document.getElementById('pf-height').value = data.height;
+    if (data.weight) document.getElementById('pf-weight').value = data.weight;
+    if (data.clothing) document.getElementById('pf-clothing').value = data.clothing;
+    if (data.foot) document.getElementById('pf-foot').value = data.foot;
+    if (data.country) document.getElementById('pf-country').value = data.country;
+    if (data.city) document.getElementById('pf-city').value = data.city;
+    if (data.zip) document.getElementById('pf-zip').value = data.zip;
+    if (data.street) document.getElementById('pf-street').value = data.street;
+    if (data.cardLast4) {
+      document.getElementById('pf-card-num').value = `•••• •••• •••• ${data.cardLast4}`;
+      document.getElementById('disp-card-num').textContent = `•••• •••• •••• ${data.cardLast4}`;
+    }
+    if (data.cardHolder) {
+      document.getElementById('pf-card-holder').value = data.cardHolder;
+      document.getElementById('disp-card-holder').textContent = data.cardHolder.toUpperCase();
+    }
+    if (data.cardExp) {
+      document.getElementById('pf-card-exp').value = data.cardExp;
+      document.getElementById('disp-card-exp').textContent = data.cardExp;
+    }
+
+    const fullName = [data.prefix, data.fname, data.lname].filter(Boolean).join(' ');
+    if (data.fname) document.getElementById('q-name').value = fullName;
+    if (data.email) document.getElementById('q-email').value = data.email;
+
+    const profileBtn = document.querySelector('[data-i18n="nav_profile"]');
+    if (data.fname) profileBtn.textContent = `👤 ${data.fname}`;
+
+    const noteEl = document.getElementById('profile-autofill-note');
+    if (data.fname || data.email || data.city) {
+      noteEl.style.display = 'block';
+      noteEl.textContent = currentLang === 'ru'
+        ? `Данные профиля прикреплены: ${fullName} • ${data.email} ${data.city ? '• ' + data.city : ''}`
+        : `Profile attached: ${fullName} • ${data.email} ${data.city ? '• ' + data.city : ''}`;
+    }
+  }
+
+  async function submitReservation() {
+    const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+    const name = document.getElementById('q-name').value.trim() || [p.prefix, p.fname, p.lname].filter(Boolean).join(' ');
+    const email = document.getElementById('q-email').value.trim() || p.email;
+    const msgEl = document.getElementById('confirm-msg');
+
+    if (!name || !email) {
+      msgEl.style.display = 'block';
+      msgEl.style.background = '#FDEDEC';
+      msgEl.style.color = '#922B21';
+      msgEl.textContent = currentLang === 'ru'
+        ? '⚠ Пожалуйста, укажите ваше имя и Email перед оформлением брони.'
+        : '⚠ Please enter your Name and Email before locking in your reservation.';
+      return;
+    }
+
+    const orderReport = [
+      `🎒 NEW PRE-ORDER: ~cooldown&relax~`,
+      `• Kit: ${state.kit} ($${state.price})`,
+      `• Color: ${state.color}`,
+      `• Vest Size: ${state.size}`,
+      `👤 Client: ${name} (${p.gender || '-'}, Age: ${p.age || '-'})`,
+      `📧 Email: ${email} | Phone/TG: ${p.phone || '-'}`,
+      `📐 Body: H ${p.height || '-'}cm / W ${p.weight || '-'}kg / Cloth ${p.clothing || '-'} / Foot ${p.foot || '-'}`,
+      `📦 Address: ${[p.country, p.city, p.zip, p.street].filter(Boolean).join(', ') || 'Not specified'}`,
+      `💳 Card Saved: ${p.cardLast4 ? '•••• ' + p.cardLast4 : 'None'}`
+    ].join('\n');
+
+    const btn = document.getElementById('submit-order-btn');
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    if (TELEGRAM_BOT_TOKEN && !TELEGRAM_BOT_TOKEN.startsWith('YOUR_')) {
+      try {
+        await fetch(`https://telegram.org{TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: orderReport })
+        });
+      } catch (err) { console.error('Telegram error:', err); }
+    }
+
+    if (WEB3FORMS_KEY && !WEB3FORMS_KEY.startsWith('YOUR_')) {
+      try {
+        await fetch('https://web3forms.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `New Pre-Order: ${state.kit} — ${name}`,
+            from_name: '~cooldown&relax~ Store',
+            name: name,
+            email: email,
+            message: orderReport
+          })
+        });
+      } catch (err) { console.error('Email error:', err); }
+    }
+
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    msgEl.style.display = 'block';
+    msgEl.style.background = '#E9F7EF';
+    msgEl.style.color = '#1E6B34';
+    msgEl.textContent = currentLang === 'ru'
+      ? `✓ Бронь подтверждена для ${name}! Заявка отправлена, уведомление придет на ${email}.`
+      : `✓ Reservation Confirmed for ${name}! Details dispatched, invite will be sent to ${email}.`;
+  }
+
+  function renderTransports() {
+    const tabsEl = document.getElementById('transport-tabs');
+    tabsEl.innerHTML = transports.map((item, idx) => `
+      <button class="t-tab ${idx === currentTransport ? 'active' : ''}" onclick="selectTransport(${idx})" style="display:inline-flex; align-items:center; gap:8px;">
+        <span class="crest-hex-sm" style="background-position: ${item.pos};"></span>
+        <span>${item[currentLang].tab}</span>
+      </button>
+    `).join('');
+    const active = transports[currentTransport];
+    document.getElementById('t-icon').style.backgroundPosition = active.pos;
+    document.getElementById('t-tag').textContent = active[currentLang].tag;
+    document.getElementById('t-title').textContent = active[currentLang].title;
+    document.getElementById('t-desc').textContent = active[currentLang].desc;
+  }
+
+  function selectTransport(idx) { currentTransport = idx; renderTransports(); }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (i18n[lang][key]) el.textContent = i18n[lang][key];
+    });
+    document.getElementById('gal-desc').textContent = colorways[currentColorIdx][lang];
+    renderTransports();
+    applyProfileToUI(JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'));
+  }
+
+  function selectKit(kit, price) {
+    state.kit = kit; state.price = price;
+    updateSummary();
+    document.getElementById('configure').scrollIntoView();
+  }
+
+  function pickOption(el, type, val) {
+    el.parentElement.querySelectorAll('.radio-pill').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+    state[type] = val;
+    updateSummary();
+  }
+
+  function updateSummary() {
+    document.getElementById('summary-text').textContent = `${state.kit} — $${state.price} • ${state.color} • ${state.size}`;
+  }
+
+  renderTransports();
+  applyProfileToUI(JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'));
+</script>
+</body>
+</html>
