@@ -82,157 +82,157 @@
     }
     .lang-btn {
       padding: 5 px 10 px; border: none; background: transparent; font-weight: 600;
-      cursor: pointer; border-radius: 4px; color: var(--text-muted); font-size: 13px; 
+      cursor: pointer; border-radius: 4 px; color: var (--text-muted); font-size: 13 px; 
     }
     .lang-btn.active { background: var (--text-espresso); color: var(--bg-sand); }
 
     /* Вырезка гексагонов прямо из изображения логотипа */
     .crest-hex-sm {
-      width: 28px; height: 28px; flex-shrink: 0;
+      width: 28 px; height: 28 px; flex-shrink: 0;
       background-image: var (--crest-img);
-      background-size: 430% 430%;
-      clip-path: polygon (50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-      border: 1px solid rgba (42,30,23,0.3);
+      background-size: 430 % 430 %;
+      clip-path: polygon (50 % 0 %, 95 % 25 %, 95 % 75%, 50% 100%, 5% 75%, 5% 25%);
+      border: 1 px solid rgba (42,30,23,0.3);
     }
     .crest-hex-lg {
-      width: 124px; height: 124px; flex-shrink: 0;
+      width: 124 px; height: 124 px; flex-shrink: 0;
       background-image: var (--crest-img);
       background-size: 430% 430%;
       clip-path: polygon (50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-      box-shadow: 0 8px 24px rgba (42, 30, 23, 0.25);
+      box-shadow: 0 8 px 24 px rgba (42, 30, 23, 0.25);
     }
     /* Hero */
-    .hero { padding: 68px 0 52px; display: grid; grid-template-columns: 1.15 fr 0.85 fr; gap: 40 px; align-items: center; }
+    .hero { padding: 68 px 0 52 px; display: grid; grid-template-columns: 1.15 fr 0.85 fr; gap: 40 px; align-items: center; }
     .badge {
-      display: inline-block; background: var (--bg-alt); border: 1px solid var (--accent-ochre);
-      color: var (--text-espresso); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 16px;
+      display: inline-block; background: var (--bg-alt); border: 1 px solid var (--accent-ochre);
+      color: var (--text-espresso); padding: 6 px 14 px; border-radius: 20 px; font-size: 13 px; font-weight: 600; margin-bottom: 16 px; 
     }
-    .hero h1 { font-size: clamp (32px, 4.5vw, 50px); line-height: 1.12; margin-bottom: 16px; }
-    .motto { font-style: italic; color: var (--accent-amber-hover); font-weight: 600; margin-bottom: 16px; font-size: 18px; }
-    .hero p { color: var (--text-muted); font-size: 17px; margin-bottom: 26px; }
-    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero h1 { font-size: clamp (32 px, 4.5 vw, 50 px); line-height: 1.12; margin-bottom: 16 px; }
+    .motto { font-style: italic; color: var (--accent-amber-hover); font-weight: 600; margin-bottom: 16 px; font-size: 18 px; }
+    .hero p { color: var (--text-muted); font-size: 17 px; margin-bottom: 26 px; }
+    .hero-btns { display: flex; gap: 14 px; flex-wrap: wrap; }
     .hero-visual {
-      background: var (--bg-card); border: 2px solid var (--text-espresso); border-radius: 16px;
-      padding: 18px; box-shadow: var (--shadow-warm); text-align: center;
+      background: var (--bg-card); border: 2 px solid var (--text-espresso); border-radius: 16 px;
+      padding: 18 px; box-shadow: var (--shadow-warm); text-align: center;
     }
-    .hero-visual img { width: 100%; border-radius: 10px; display: block; margin-bottom: 10px; }
+    .hero-visual img { width: 100%; border-radius: 10 px; display: block; margin-bottom: 10 px; }
 
     /* Секции */
-    section { padding: 64px 0; border-top: 1px solid var (--border-bronze); }
-    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 40px; }
-    .sec-head h2 { font-size: 32px; margin-bottom: 10px; }
+    section { padding: 64 px 0; border-top: 1 px solid var (--border-bronze); }
+    .sec-head { text-align: center; max-width: 700 px; margin: 0 auto 40 px; }
+    .sec-head h2 { font-size: 32 px; margin-bottom: 10 px; }
     .sec-head p { color: var (--text-muted); }
 
     /* 9 видов транспорта */
     .transport-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
     .t-tab {
-      background: var (--bg-card); border: 1.5px solid var (--border-bronze);
-      padding: 8px 16px; border-radius: 30px; cursor: pointer; font-weight: 600;
-      color: var (--text-espresso); transition: all 0.2s; font-size: 13px;
+      background: var (--bg-card); border: 1.5 px solid var (--border-bronze);
+      padding: 8 px 16 px; border-radius: 30 px; cursor: pointer; font-weight: 600;
+      color: var (--text-espresso); transition: all 0.2 s; font-size: 13 px;
     }
     .t-tab:hover { border-color: var (--accent-amber); }
     .t-tab.active { background: var (--text-espresso); color: var (--accent-ochre); border-color: var (--text-espresso); }
     .transport-display {
       background: var (--bg-card); border: 2 px solid var (--text-espresso); border-radius: 16 px;
-      padding: 32px; display: grid; grid-template-columns: auto 1 fr; gap: 28 px; align-items: center;
+      padding: 32 px; display: grid; grid-template-columns: auto 1 fr; gap: 28 px; align-items: center;
       box-shadow: var (--shadow-warm);
     }
-    .t-tag { color: var (--accent-amber-hover); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
-    .transport-display h3 { font-size: 24px; margin: 6px 0 10px; }
+    .t-tag { color: var (--accent-amber-hover); font-weight: 700; font-size: 12 px; text-transform: uppercase; letter-spacing: 0.06 em; }
+    .transport-display h3 { font-size: 24 px; margin: 6 px 0 10 px; }
 
     /* Инженерия и Таблица */
-    .grid-4 { display: grid; grid-template-columns: repeat (auto-fit, minmax (240px, 1fr)); gap: 20px; }
-    .card { background: var (--bg-card); border: 1px solid var (--border-bronze); border-radius: 12px; padding: 22px; }
-    .card-num { color: var (--accent-amber); font-weight: 700; font-size: 14px; margin-bottom: 8px; }
-    .mode-switch-bar { display: flex; justify-content: center; gap: 10px; margin: 32px 0 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat (auto-fit, minmax (240 px, 1 fr)); gap: 20 px; }
+    .card { background: var (--bg-card); border: 1 px solid var (--border-bronze); border-radius: 12 px; padding: 22 px; }
+    .card-num { color: var (--accent-amber); font-weight: 700; font-size: 14 px; margin-bottom: 8 px; }
+    .mode-switch-bar { display: flex; justify-content: center; gap: 10 px; margin: 32 px 0 16 px; }
     .metrics-table {
       width: 100%; border-collapse: collapse; background: var (--bg-card);
-      border-radius: 12px; overflow: hidden; border: 1px solid var (--border-bronze);
+      border-radius: 12 px; overflow: hidden; border: 1 px solid var (--border-bronze);
     }
-    .metrics-table th, .metrics-table td { padding: 13px 18px; text-align: left; border-bottom: 1px solid var (--border-bronze); }
+    .metrics-table th, .metrics-table td { padding: 13 px 18 px; text-align: left; border-bottom: 1 px solid var (--border-bronze); }
     .metrics-table th { background: var (--text-espresso); color: var (--bg-sand); }
     .col-highlight { background: rgba (244, 185, 66, 0.25); font-weight: 700; }
 
     /* Галерея расцветок и Конфигуратор */
     .gallery-box {
       display: grid; grid-template-columns: 1 fr 1 fr; gap: 28 px; align-items: center;
-      background: var (--bg-card); border: 2px solid var (--text-espresso); border-radius: 16px;
-      padding: 26px; margin-bottom: 32px; box-shadow: var (--shadow-warm);
+      background: var (--bg-card); border: 2 px solid var (--text-espresso); border-radius: 16 px;
+      padding: 26 px; margin-bottom: 32 px; box-shadow: var (--shadow-warm);
     }
     .gallery-preview {
-      border-radius: 12px; overflow: hidden; border: 1px solid var (--border-bronze);
+      border-radius: 12 px; overflow: hidden; border: 1 px solid var (--border-bronze);
       background: var (--bg-alt); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
     }
-    .gallery-preview img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.25s ease; }
+    .gallery-preview img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.25 s ease; }
     .swatch-dot {
-      display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px;
-      vertical-align: middle; border: 1px solid rgba (0,0,0,0.25);
+      display: inline-block; width: 14 px; height: 14 px; border-radius: 50%; margin-right: 8 px;
+      vertical-align: middle; border: 1 px solid rgba (0,0,0,0.25);
     }
-    .grid-3 { display: grid; grid-template-columns: repeat (auto-fit, minmax (290px, 1 fr)); gap: 24px; } 
+    .grid-3 { display: grid; grid-template-columns: repeat (auto-fit, minmax (290 px, 1 fr)); gap: 24 px; } 
     .price-card { display: flex; flex-direction: column; justify-content: space-between; }
-    .price-card.featured { border: 2px solid var(--accent-amber); background: rgba(255, 251, 242, 0.88); } 
-    .price-val { font-size: 32px; font-weight: 700; margin: 10px 0; }
-    .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 18px; margin-left: 8px; font-weight: 400; }
-    .config-box { background: var(--bg-alt); border: 2px solid var(--text-espresso); border-radius: 16px; padding: 30px; margin-top: 36px; }
-    .opt-group { margin-bottom: 22px; }
-    .opt-group label.group-title { display: block; font-weight: 700; margin-bottom: 10px; }
-    .radio-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .price-card.featured { border: 2 px solid var (--accent-amber); background: rgba (255, 251, 242, 0.88); } 
+    .price-val { font-size: 32 px; font-weight: 700; margin: 10 px 0; }
+    .price-old { text-decoration: line-through; color: var (--text-muted); font-size: 18 px; margin-left: 8 px; font-weight: 400; }
+    .config-box { background: var (--bg-alt); border: 2 px solid var (--text-espresso); border-radius: 16 px; padding: 30 px; margin-top: 36 px; }
+    .opt-group { margin-bottom: 22 px; }
+    .opt-group label.group-title { display: block; font-weight: 700; margin-bottom: 10 px; }
+    .radio-row { display: flex; flex-wrap: wrap; gap: 10 px; }
     .radio-pill {
-      background: var(--bg-card); border: 1.5px solid var (--border-bronze); padding: 9px 15px;
-      border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;
+      background: var (--bg-card); border: 1.5 px solid var (--border-bronze); padding: 9 px 15 px;
+      border-radius: 8 px; cursor: pointer; font-size: 14 px; font-weight: 500;
     }
-    .radio-pill.selected { border-color: var(--accent-amber); background: #FFF4E2; font-weight: 700; }
+    .radio-pill.selected { border-color: var (--accent-amber); background: #FFF4E2; font-weight: 700; }
 
     /* ПОЛНОСТРАНИЧНЫЙ ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ */
     .profile-overlay {
       display: none; position: fixed; inset: 0; background: rgba (247, 239, 224, 0.94);
-      backdrop-filter: blur(12px); z-index: 300; overflow-y: auto; padding: 28px 0 60px;
+      backdrop-filter: blur (12 px); z-index: 300; overflow-y: auto; padding: 28 px 0 60 px; 
     }
     .profile-overlay.open { display: block; }
     .profile-layout {
-      display: grid; grid-template-columns: 260px 1fr; gap: 28px; margin-top: 24px; align-items: start;
+      display: grid; grid-template-columns: 260 px 1 fr; gap: 28 px; margin-top: 24 px; align-items: start;
     }
     .profile-sidebar {
-      background: var (--bg-card); border: 2px solid var(--text-espresso); border-radius: 14px; padding: 16px;
+      background: var (--bg-card); border: 2 px solid var (--text-espresso); border-radius: 14 px; padding: 16 px;
     }
     .p-nav-btn {
-      width: 100%; text-align: left; padding: 12px 14px; border: none; background: transparent;
-      border-radius: 8px; font-weight: 600; color: var (--text-espresso); cursor: pointer;
-      display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 14px;
+      width: 100%; text-align: left; padding: 12 px 14 px; border: none; background: transparent;
+      border-radius: 8 px; font-weight: 600; color: var (--text-espresso); cursor: pointer;
+      display: flex; align-items: center; gap: 10 px; margin-bottom: 6 px; font-size: 14 px;
     }
     .p-nav-btn:hover { background: var (--bg-alt); }
-    .p-nav-btn.active { background: var(--text-espresso); color: var (--accent-ochre); }
+    .p-nav-btn.active { background: var (--text-espresso); color: var (--accent-ochre); }
     .profile-panel {
-      background: var(--bg-card); border: 2px solid var(--text-espresso); border-radius: 16px;
-      padding: 32px; box-shadow: var (--shadow-warm);
+      background: var (--bg-card); border: 2 px solid var (--text-espresso); border-radius: 16 px;
+      padding: 32 px; box-shadow: var (--shadow-warm);
     }
     .p-tab-pane { display: none; }
     .p-tab-pane.active { display: block; }
-    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-    .field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var (--text-muted); }
+    .form-grid-2 { display: grid; grid-template-columns: 1 fr 1 fr; gap: 16 px; }
+    .form-grid-3 { display: grid; grid-template-columns: 1 fr 1 fr 1 fr; gap: 16 px; }
+    .field-label { display: block; font-size: 13 px; font-weight: 600; margin-bottom: 5 px; color: var (--text-muted); }
     .form-field {
-      width: 100%; padding: 11px 12px; border: 1.5px solid var (--border-bronze); border-radius: 8px;
-      background: rgba (255, 255, 255, 0.9); font-size: 14px; color: var(--text-espresso); margin-bottom: 14px;
+      width: 100%; padding: 11 px 12 px; border: 1.5 px solid var (--border-bronze); border-radius: 8 px;
+      background: rgba (255, 255, 255, 0.9); font-size: 14 px; color: var (--text-espresso); margin-bottom: 14 px;
     }
     .form-field:focus { outline: none; border-color: var (--accent-amber); }
 
     /* Визуальная банковская карта */
     .bank-card-visual {
-      background: linear-gradient (135deg, #2A1E17 0%, #4A3528 60%, #E88D2A 140%);
-      color: #F9F4EB; border-radius: 14px; padding: 24px; max-width: 380px; margin-bottom: 22px;
-      box-shadow: 0 10px 24px rgba(42, 30, 23, 0.22);
+      background: linear-gradient (135 deg, #2A1E17 0%, #4A3528 60%, #E88D2A 140%);
+      color: #F9F4EB; border-radius: 14 px; padding: 24 px; max-width: 380 px; margin-bottom: 22 px;
+      box-shadow: 0 10 px 24 px rgba (42, 30, 23, 0.22);
     }
-    .card-chip { width: 38px; height: 28px; background: var (--accent-ochre); border-radius: 5px; margin-bottom: 18px; }
-    .card-num-disp { font-family: monospace; font-size: 20px; letter-spacing: 2px; margin-bottom: 18px; }
-    .card-meta-disp { display: flex; justify-content: space-between; font-size: 12px; text-transform: uppercase; opacity: 0.9; }
+    .card-chip { width: 38 px; height: 28 px; background: var (--accent-ochre); border-radius: 5 px; margin-bottom: 18 px; }
+    .card-num-disp { font-family: monospace; font-size: 20 px; letter-spacing: 2 px; margin-bottom: 18 px; }
+    .card-meta-disp { display: flex; justify-content: space-between; font-size: 12 px; text-transform: uppercase; opacity: 0.9; }
 
-    footer { background: var(--text-espresso); color: var (--bg-sand); padding: 48px 0; text-align: center; }
-    footer a { color: var(--accent-ochre); text-decoration: none; margin: 0 12px; }
+    footer { background: var (--text-espresso); color: var (--bg-sand); padding: 48 px 0; text-align: center; }
+    footer a { color: var (--accent-ochre); text-decoration: none; margin: 0 12 px; }
 
-    @media (max-width: 860px) {
-      .hero, .transport-display, .gallery-box, .profile-layout { grid-template-columns: 1fr; }
-      .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+    @media (max-width: 860 px) {
+      .hero, .transport-display, .gallery-box, .profile-layout { grid-template-columns: 1 fr; }
+      .form-grid-2, .form-grid-3 { grid-template-columns: 1 fr; }
       .crest-hex-lg { margin: 0 auto; }
     }
   </style>
@@ -245,8 +245,8 @@
     <a href="#" class="logo-box">
       <img src="image_0fvmpf.png" alt="~cooldown&relax~ Crest" class="logo-crest-thumb" />
       <div>
-        <strong class="brand-font" style="font-size: 18px;">~cooldown&relax~</strong>
-        <div style="font-size: 11px; color: var(--text-muted);">Ad minima usque cogitatum</div>
+        <strong class="brand-font" style="font-size: 30 px;">~cooldown&relax~</strong>
+        <div style="font-size: 14 px; color: var (--text-muted);">Ad minima usque cogitatum</div>
       </div>
     </a>
     <div class="nav-actions">
@@ -254,8 +254,8 @@
         <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
         <button class="lang-btn" onclick="setLang('ru')" id="btn-ru">RU</button>
       </div>
-      <button class="btn btn-outline" style="padding: 8px 16px;" onclick="toggleProfilePage(true)" data-i18n="nav_profile">Profile</button>
-      <a href="#configure" class="btn btn-primary" style="padding: 8px 16px;" data-i18n="nav_reserve">Reserve Early Bird</a>
+      <button class="btn btn-outline" style="padding: 8 px 16 px;" onclick="toggleProfilePage(true)" data-i18n="nav_profile">Profile</button>
+      <a href="#configure" class="btn btn-primary" style="padding: 8 px 16 px;" data-i18n="nav_reserve">Reserve Early Bird</a>
     </div>
   </div>
 </header>
@@ -311,22 +311,22 @@
       <div class="card">
         <div class="card-num">01</div>
         <h3 data-i18n="f1_t">3D Auxetic Honeycomb Spine</h3>
-        <p style="color: var(--text-muted); font-size: 14px;" data-i18n="f1_d">Printed in flexible TPU 95A with graded hexagonal cells. Expands in height and width.</p>
+        <p style="color: var (--text-muted); font-size: 14 px;" data-i18n="f1_d">Printed in flexible TPU 95A with graded hexagonal cells. Expands in height and width.</p>
       </div>
       <div class="card">
         <div class="card-num">02</div>
         <h3 data-i18n="f2_t">Origami Accordion Gussets</h3>
-        <p style="color: var(--text-muted); font-size: 14px;" data-i18n="f2_d">Twin clamshell halves open 180° via YKK AquaGuard zipper. Expands depth from 21 to 30 cm.</p>
+        <p style="color: var (--text-muted); font-size: 14 px;" data-i18n="f2_d">Twin clamshell halves open 180° via YKK AquaGuard zipper. Expands depth from 21 to 30 cm.</p>
       </div>
       <div class="card">
         <div class="card-num">03</div>
         <h3 data-i18n="f3_t">Strapless Vest Docking</h3>
-        <p style="color: var (--text-muted); font-size: 14px;" data-i18n="f3_d">Zero dangling straps. Four 38mm webbing anchors with metal quick-release buckles lock onto the vest.</p>
+        <p style="color: var (--text-muted); font-size: 14 px;" data-i18n="f3_d">Zero dangling straps. Four 38mm webbing anchors with metal quick-release buckles lock onto the vest.</p>
       </div>
       <div class="card">
         <div class="card-num">04</div>
         <h3 data-i18n="f4_t">3-Snap Inflatable Collar</h3>
-        <p style="color: var (--text-muted); font-size: 14px;" data-i18n="f4_d">Color-matched anatomical U-shaped neck pillow attached via 3 metal snaps. Inflates in 3 breaths.</p>
+        <p style="color: var (--text-muted); font-size: 14 px;" data-i18n="f4_d">Color-matched anatomical U-shaped neck pillow attached via 3 metal snaps. Inflates in 3 breaths.</p>
       </div>
     </div>
 
@@ -366,19 +366,19 @@
       </div>
       <div>
         <span class="badge" data-i18n="gal_badge">Signature Colorways</span>
-        <h3 id="gal-title" style="font-size: 24px; margin-bottom: 10px;">Desert Sand / Espresso Bronze</h3>
-        <p id="gal-desc" style="color: var (--text-muted); margin-bottom: 20px; font-size: 15px;">
+        <h3 id="gal-title" style="font-size: 24 px; margin-bottom: 10 px;">Desert Sand / Espresso Bronze</h3>
+        <p id="gal-desc" style="color: var (--text-muted); margin-bottom: 20 px; font-size: 15 px;">
           Warm sand Cordura 1000D paired with dark espresso bronze hardware and golden hour TPU honeycomb spine.
         </p>
         <div class="radio-row" id="gallery-pills">
           <div class="radio-pill selected" onclick="selectColorway(0)">
-            <span class="swatch-dot" style="background: linear-gradient(135deg, #E6D2B5 50%, #2A1E17 50%);"></span>Desert Sand
+            <span class="swatch-dot" style="background: linear-gradient (135 deg, #E6D2B5 50%, #2A1E17 50%);"></span>Desert Sand
           </div>
           <div class="radio-pill" onclick="selectColorway(1)">
-            <span class="swatch-dot" style="background: linear-gradient(135deg, #E88D2A 50%, #1C1C1E 50%);"></span>Sunset Amber
+            <span class="swatch-dot" style="background: linear-gradient (135 deg, #E88D2A 50%, #1C1C1E 50%);"></span>Sunset Amber
           </div>
           <div class="radio-pill" onclick="selectColorway(2)">
-            <span class="swatch-dot" style="background: linear-gradient(135deg, #F8F9FA 50%, #4A5D6E 50%);"></span>Optic White
+            <span class="swatch-dot" style="background: linear-gradient (135 deg, #F8F9FA 50%, #4A5D6E 50%);"></span>Optic White
           </div>
         </div>
       </div>
@@ -387,12 +387,12 @@
     <div class="grid-3">
       <div class="card price-card">
         <div>
-          <small style="color: var(--accent-amber-hover); font-weight: 700;">EDITION 01 • -30%</small>
+          <small style="color: var (--accent-amber-hover); font-weight: 700;">EDITION 01 • -30%</small>
           <h3>Core Backpack (38–55L)</h3>
           <div class="price-val">$189 <span class="price-old">$270</span></div>
-          <p style="font-size: 14px; color: var(--text-muted);" data-i18n="p1_d">Transformer Backpack, 3D Auxetic Spine, Inflatable Neck Pillow & TSA Lock.</p>
+          <p style="font-size: 14 px; color: var (--text-muted);" data-i18n="p1_d">Transformer Backpack, 3D Auxetic Spine, Inflatable Neck Pillow & TSA Lock.</p>
         </div>
-        <button class="btn btn-outline" style="margin-top: 20px;" onclick="selectKit('Core Backpack (38-55L)', 189)" data-i18n="btn_select">Select Core Pack</button>
+        <button class="btn btn-outline" style="margin-top: 20 px;" onclick="selectKit('Core Backpack (38-55L)', 189)" data-i18n="btn_select">Select Core Pack</button>
       </div>
 
       <div class="card price-card featured">
@@ -400,9 +400,9 @@
           <small style="color: var (--accent-amber-hover); font-weight: 700;">MOST POPULAR • -31%</small>
           <h3>Nomad Vest System</h3>
           <div class="price-val">$269 <span class="price-old">$390</span></div>
-          <p style="font-size: 14px; color: var(--text-muted);" data-i18n="p2_d">Core 38–55L Backpack + Load-Bearing Tactical Vest with 4 quick-release buckles.</p>
+          <p style="font-size: 14 px; color: var (--text-muted);" data-i18n="p2_d">Core 38–55L Backpack + Load-Bearing Tactical Vest with 4 quick-release buckles.</p>
         </div>
-        <button class="btn btn-primary" style="margin-top: 20px;" onclick="selectKit('Nomad Vest System', 269)" data-i18n="btn_select">Select Nomad System</button>
+        <button class="btn btn-primary" style="margin-top: 20 px;" onclick="selectKit('Nomad Vest System', 269)" data-i18n="btn_select">Select Nomad System</button>
       </div>
 
       <div class="card price-card">
@@ -410,9 +410,9 @@
           <small style="color: var (--accent-amber-hover); font-weight: 700;">EDITION 03 • -35%</small>
           <h3>Full Travel Ecosystem</h3>
           <div class="price-val">$379 <span class="price-old">$580</span></div>
-          <p style="font-size: 14px; color: var(--text-muted);" data-i18n="p3_d">Backpack + Vest + Vacuum Cubes, USB-C Pump, Kettle 1.0L & Heated Lunchbox 1.5L.</p>
+          <p style="font-size: 14 px; color: var (--text-muted);" data-i18n="p3_d">Backpack + Vest + Vacuum Cubes, USB-C Pump, Kettle 1.0L & Heated Lunchbox 1.5L.</p>
         </div>
-        <button class="btn btn-outline" style="margin-top: 20px;" onclick="selectKit('Full Travel Ecosystem', 379)" data-i18n="btn_select">Select Full Ecosystem</button>
+        <button class="btn btn-outline" style="margin-top: 20 px;" onclick="selectKit('Full Travel Ecosystem', 379)" data-i18n="btn_select">Select Full Ecosystem</button>
       </div>
     </div>
 
@@ -436,7 +436,7 @@
         </div>
       </div>
 
-      <div id="quick-contact-box" class="form-grid-2" style="margin-bottom: 14px;">
+      <div id="quick-contact-box" class="form-grid-2" style="margin-bottom: 14 px;">
         <div>
           <label class="field-label" data-i18n="lbl_qname">Your Name *</label>
           <input class="form-field" type="text" id="q-name" placeholder="Alex Mercer" style="margin-bottom:0;">
@@ -447,41 +447,41 @@
         </div>
       </div>
 
-      <div style="padding: 16px; background: var(--bg-card); border-radius: 8px; margin-bottom: 18px; border: 1px solid var(--border-bronze);">
+      <div style="padding: 16 px; background: var (--bg-card); border-radius: 8 px; margin-bottom: 18 px; border: 1 px solid var (--border-bronze);">
         <strong data-i18n="selected_lbl">Selected:</strong> <span id="summary-text">Nomad Vest System — $269 • Desert Sand / Espresso Bronze • M (96–104 cm)</span>
-        <div id="profile-autofill-note" style="font-size: 13px; color: var(--accent-amber-hover); margin-top: 6px; display: none;"></div>
+        <div id="profile-autofill-note" style="font-size: 13 px; color: var (--accent-amber-hover); margin-top: 6 px; display: none;"></div>
       </div>
 
-      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+      <div style="display: flex; gap: 12 px; flex-wrap: wrap; align-items: center;">
         <button class="btn btn-primary" id="submit-order-btn" onclick="submitReservation()" data-i18n="btn_lock">Lock In Early Bird Reservation</button>
         <button class="btn btn-outline" onclick="toggleProfilePage(true)" data-i18n="btn_edit_prof">Edit Full Profile & Measurements</button>
       </div>
-      <div id="confirm-msg" style="display:none; margin-top: 16px; padding: 12px; border-radius: 8px; background: #E9F7EF; color: #1E6B34; font-weight: 600;"></div>
+      <div id="confirm-msg" style="display:none; margin-top: 16 px; padding: 12 px; border-radius: 8 px; background: #E9F7EF; color: #1E6B34; font-weight: 600;"></div>
     </div>
   </section>
 </main>
 <footer>
   <div class="container">
-    <div style="margin-bottom: 16px;">
+    <div style="margin-bottom: 16 px;">
       <a href="#">Telegram</a>
       <a href="#">YouTube</a>
       <a href="#">E-mail</a>
     </div>
-    <div class="brand-font" style="font-size: 20px; color: var(--accent-ochre);">~cooldown&relax~</div>
-    <div style="font-size: 13px; opacity: 0.8; margin: 6px 0 16px;">Ad minima usque cogitatum</div>
-    <div style="font-size: 12px; opacity: 0.6;">© 2026 ~cooldown&relax~ Modular Travel Gear.</div>
+    <div class="brand-font" style="font-size: 20 px; color: var (--accent-ochre);">~cooldown&relax~</div>
+    <div style="font-size: 13 px; opacity: 0.8; margin: 6 px 0 16 px;">Ad minima usque cogitatum</div>
+    <div style="font-size: 12 px; opacity: 0.6;">© 2026 ~cooldown&relax~ Modular Travel Gear.</div>
   </div>
 </footer>
 
 <!-- ПОЛНОСТРАНИЧНЫЙ ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ -->
 <div class="profile-overlay" id="profile-page">
   <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-bronze); padding-bottom: 16px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1 px solid var (--border-bronze); padding-bottom: 16 px;">
       <div class="logo-box">
         <div class="logo-hex">👤</div>
         <div>
-          <strong class="brand-font" style="font-size: 20px;" data-i18n="prof_page_title">Traveler Profile & Gear Fit</strong>
-          <div style="font-size: 12px; color: var(--text-muted);" data-i18n="prof_page_sub">All fields auto-sync with your ~cooldown&relax~ pre-order</div>
+          <strong class="brand-font" style="font-size: 20 px;" data-i18n="prof_page_title">Traveler Profile & Gear Fit</strong>
+          <div style="font-size: 12 px; color: var (--text-muted);" data-i18n="prof_page_sub">All fields auto-sync with your ~cooldown&relax~ pre-order</div>
         </div>
       </div>
       <button class="btn btn-outline" onclick="toggleProfilePage(false)" data-i18n="btn_back_site">← Back to Store</button>
@@ -498,7 +498,7 @@
       <div class="profile-panel">
         <!-- ВКЛАДКА 1: Личные данные -->
         <div class="p-tab-pane active" id="pane-personal">
-          <h3 style="margin-bottom: 18px;" data-i18n="tab_personal">🪪 Personal Details</h3>
+          <h3 style="margin-bottom: 18 px;" data-i18n="tab_personal">🪪 Personal Details</h3>
           <div class="form-grid-3">
             <div>
               <label class="field-label" data-i18n="lbl_prefix">Prefix</label>
@@ -550,8 +550,8 @@
 
         <!-- ВКЛАДКА 2: Антропометрия -->
         <div class="p-tab-pane" id="pane-body">
-          <h3 style="margin-bottom: 8px;" data-i18n="tab_body">📐 Body & Gear Sizing</h3>
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;" data-i18n="body_hint">
+          <h3 style="margin-bottom: 8 px;" data-i18n="tab_body">📐 Body & Gear Sizing</h3>
+          <p style="font-size: 13 px; color: var (--text-muted); margin-bottom: 18 px;" data-i18n="body_hint">
             Used to calibrate your 3D Auxetic Spine curvature and recommend the exact Tactical Vest fit.
           </p>
           <div class="form-grid-2">
@@ -583,14 +583,14 @@
             </div>
           </div>
 
-          <div id="vest-rec-banner" style="padding: 14px; background: var(--bg-alt); border-radius: 10px; border: 1px solid var(--accent-amber); font-size: 14px;">
+          <div id="vest-rec-banner" style="padding: 14 px; background: var (--bg-alt); border-radius: 10 px; border: 1 px solid var (--accent-amber); font-size: 14 px;">
             Recommended Tactical Vest Size: <strong>Medium (M) — 96–104 cm</strong>
           </div>
         </div>
 
         <!-- ВКЛАДКА 3: Адрес доставки -->
         <div class="p-tab-pane" id="pane-shipping">
-          <h3 style="margin-bottom: 18px;" data-i18n="tab_shipping">📦 Shipping Address</h3>
+          <h3 style="margin-bottom: 18 px;" data-i18n="tab_shipping">📦 Shipping Address</h3>
           <div class="form-grid-2">
             <div>
               <label class="field-label" data-i18n="lbl_country">Country</label>
@@ -615,8 +615,8 @@
 
         <!-- ВКЛАДКА 4: Способ оплаты -->
         <div class="p-tab-pane" id="pane-payment">
-          <h3 style="margin-bottom: 14px;" data-i18n="tab_payment">💳 Payment Method</h3>
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;" data-i18n="pay_hint">
+          <h3 style="margin-bottom: 14 px;" data-i18n="tab_payment">💳 Payment Method</h3>
+          <p style="font-size: 13 px; color: var (--text-muted); margin-bottom: 18 px;" data-i18n="pay_hint">
             No charges are made today. Card details are stored locally in your browser for fast Kickstarter checkout.
           </p>
 
@@ -651,9 +651,9 @@
           </div>
         </div>
 
-        <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-bronze); display: flex; gap: 12px; align-items: center;">
+        <div style="margin-top: 24 px; padding-top: 18 px; border-top: 1 px solid var (--border-bronze); display: flex; gap: 12 px; align-items: center;">
           <button class="btn btn-primary" onclick="saveFullProfile()" data-i18n="btn_save_all">Save All Profile Settings</button>
-          <span id="profile-saved-toast" style="display:none; color: #1E6B34; font-weight: 600; font-size: 14px;">✓ Saved!</span>
+          <span id="profile-saved-toast" style="display:none; color: #1E6B34; font-weight: 600; font-size: 14 px;">✓ Saved!</span>
         </div>
       </div>
     </div>
